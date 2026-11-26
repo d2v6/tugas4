@@ -1,0 +1,18 @@
+{
+  "default_profile": "fast",
+  "security_level": 128,
+  "profiles": {
+    "fast": {
+      "description": "Smaller ring: faster and smaller artifacts.",
+      "poly_modulus_degree": 8192,
+      "coeff_mod_bit_sizes": [50, 40, 40, 40, 48],
+      "global_scale_bits": 40
+    },
+    "precise": {
+      "description": "Larger ring: bigger scale for higher precision, slower and larger.",
+      "poly_modulus_degree": 16384,
+      "coeff_mod_bit_sizes": [60, 50, 50, 50, 60],
+      "global_scale_bits": 50
+    }
+  }
+}

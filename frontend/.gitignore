@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Keys must never be committed
+*.key
+secret*
+keys/

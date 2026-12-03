@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import tenseal as ts
+import tenseal.sealapi
 from ckks_config import get_profile
 
 KEYS_DIR = Path(os.getenv("KEYS_DIR", Path(__file__).parent / "keys"))
@@ -26,7 +27,7 @@ class CryptoError(Exception):
 
 
 def validate_user_id(user_id: str) -> str:
-    if not USER_ID_PATTERN.match(user_id or ""):
+    if not isinstance(user_id, str) or not USER_ID_PATTERN.fullmatch(user_id):
         raise CryptoError("user_id must be 1-32 characters: letters, digits, '_' or '-'")
     return user_id
 
@@ -92,17 +93,41 @@ def generate(user_id: str, profile_name: str | None = None) -> Keyring:
 def _from_files(params_json: bytes, secret_key: bytes) -> Keyring:
     try:
         params = json.loads(params_json)
-        user_id = validate_user_id(params["user_id"])
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise CryptoError("params.json is not valid JSON") from exc
+    if not isinstance(params, dict):
+        raise CryptoError("params.json must contain a JSON object")
+    user_id = validate_user_id(params.get("user_id"))
+    for field in ("profile", "library_version"):
+        value = params.get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise CryptoError(f"params.json requires a nonempty {field}")
+    if params.get("library") != "tenseal":
+        raise CryptoError("params.json must identify TenSEAL as the library")
+    for field in ("poly_modulus_degree", "global_scale_bits"):
+        if type(params.get(field)) is not int:
+            raise CryptoError(f"params.json requires an integer {field}")
+    bit_sizes = params.get("coeff_mod_bit_sizes")
+    if not isinstance(bit_sizes, list) or not bit_sizes or any(type(size) is not int for size in bit_sizes):
+        raise CryptoError("params.json requires a nonempty list of integer coeff_mod_bit_sizes")
+    try:
         context = ts.context_from(secret_key)
-    except CryptoError:
-        raise
     except Exception as exc:
-        raise CryptoError(f"Invalid key files: {exc}") from exc
+        raise CryptoError(f"Could not load secret.key: {exc}") from exc
     if not context.is_private():
         raise CryptoError("secret.key does not contain a secret key")
+    if not context.has_public_key():
+        raise CryptoError("secret.key does not contain a public key")
     if not context.has_relin_keys():
         raise CryptoError("secret.key does not contain a relinearization key")
-    if context.global_scale != 2 ** params["global_scale_bits"]:
+    parms = context.seal_context().data.key_context_data().parms()
+    if parms.scheme().name != "CKKS":
+        raise CryptoError("secret.key must contain a CKKS context")
+    if parms.poly_modulus_degree() != params["poly_modulus_degree"]:
+        raise CryptoError("Polynomial degree in secret.key does not match params.json")
+    if [modulus.bit_count() for modulus in parms.coeff_modulus()] != bit_sizes:
+        raise CryptoError("Coefficient modulus chain in secret.key does not match params.json")
+    if math.frexp(context.global_scale) != (0.5, params["global_scale_bits"] + 1):
         raise CryptoError("Scale in secret.key does not match params.json")
     return Keyring(user_id, context, params)
 
@@ -117,13 +142,17 @@ def save(keyring: Keyring, directory: Path | None = None) -> Path:
 
 
 def load(user_id: str, directory: Path | None = None) -> Keyring:
-    directory = Path(directory or KEYS_DIR / validate_user_id(user_id))
+    validate_user_id(user_id)
+    directory = Path(directory or KEYS_DIR / user_id)
     try:
         params_json = (directory / PARAMS_FILE).read_bytes()
         secret_key = (directory / SECRET_FILE).read_bytes()
     except FileNotFoundError as exc:
         raise CryptoError(f"No saved keys for '{user_id}'") from exc
-    return _from_files(params_json, secret_key)
+    keyring = _from_files(params_json, secret_key)
+    if keyring.user_id != user_id:
+        raise CryptoError("The saved key files belong to a different user ID")
+    return keyring
 
 
 def saved_users() -> list[str]:
@@ -146,7 +175,7 @@ def import_bundle(data: bytes) -> Keyring:
         with zipfile.ZipFile(io.BytesIO(data)) as zf:
             params_json = zf.read(PARAMS_FILE)
             secret_key = zf.read(SECRET_FILE)
-    except (zipfile.BadZipFile, KeyError) as exc:
+    except (zipfile.BadZipFile, KeyError, OSError, RuntimeError) as exc:
         raise CryptoError(f"Invalid key bundle: {exc}") from exc
     return _from_files(params_json, secret_key)
 

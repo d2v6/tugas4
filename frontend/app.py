@@ -10,7 +10,12 @@ st.set_page_config(page_title="FHE Toko Daring", page_icon=":material/lock:", la
 
 # --- Helpers -----------------------------------------------------------------
 
+def rounded_amount(value: float) -> float:
+    return round(value, 2) or 0.0
+
+
 def money(value: float) -> str:
+    value = rounded_amount(value)
     return f"-Rp {abs(value):,.2f}" if value < 0 else f"Rp {value:,.2f}"
 
 
@@ -198,7 +203,7 @@ def balance_page():
     if response:
         value = decrypt_one(keyring, response["balance_ct"])
         show_cipher("Current balance", response["balance_ct"], value, money(value))
-        if value < 0:
+        if rounded_amount(value) < 0:
             st.error("Your balance is negative. The server cannot check balances on encrypted data, so it deducted the bill anyway.")
         show_request({"method": "GET", "path": f"/balance/{keyring.user_id}"}, response)
 
@@ -261,7 +266,7 @@ def shop_page():
             m3.metric("Absolute error", f"{abs(bill - expected):.2e}")
             show_cipher("Bill", response["bill_ct"], bill, money(bill))
             show_cipher("New balance", response["balance_ct"], balance, money(balance))
-            if balance < 0:
+            if rounded_amount(balance) < 0:
                 st.error("Insufficient balance. The server cannot compare encrypted values, so it deducted the bill anyway.")
             st.caption(f"Server evaluation time: {response['eval_ms']}")
             show_request(payload, response)

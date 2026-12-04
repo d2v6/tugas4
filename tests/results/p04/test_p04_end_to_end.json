@@ -1,0 +1,132 @@
+{
+  "test": "test_p04_end_to_end",
+  "started": "2026-12-05 01:51:36",
+  "result": "PASS",
+  "environment": {
+    "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics",
+    "logical_cpus": 16,
+    "memory_gib": 7.4,
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "Linux 5.15.167.4-microsoft-standard-WSL2",
+    "language": "Python",
+    "runtime": "CPython 3.11.17 (GCC 13.3.0)",
+    "client_libraries": {
+      "tenseal": "0.3.18",
+      "seal": "4.3 (from the SEAL serialization header, compression zstd)",
+      "requests": "2.34.2"
+    },
+    "backend_libraries": {
+      "fastapi": "0.165.1",
+      "uvicorn": "0.55.0",
+      "pydantic": "2.14.4",
+      "tenseal": "0.3.18",
+      "sqlite": "3.45.1",
+      "python": "3.11.17"
+    }
+  },
+  "method": {
+    "profiles": {
+      "fast": {
+        "poly_modulus_degree": 8192,
+        "coeff_mod_bit_sizes": [50, 40, 40, 40, 48],
+        "global_scale_bits": 40
+      },
+      "precise": {
+        "poly_modulus_degree": 16384,
+        "coeff_mod_bit_sizes": [60, 50, 50, 50, 60],
+        "global_scale_bits": 50
+      }
+    },
+    "warmup_runs": 5,
+    "measured_runs": 30,
+    "timer": "time.perf_counter_ns, monotonic (clock_gettime(CLOCK_MONOTONIC))",
+    "median": "middle of the sorted samples (mean of the 15th and 16th when n = 30)",
+    "p95": "nearest rank, the ceil(0.95 x n)-th smallest sample (the 29th when n = 30)",
+    "inputs": "Topup 50000 and Transact product 1 x 2 with COMBO (bill 22000)",
+    "sequence": "one Topup then one Transact per run, on the same account, identical for both profiles",
+    "location": "frontend/api.py against the real backend on 127.0.0.1 with a temporary SQLite database"
+  },
+  "records": {
+    "end to end over HTTP (localhost)": [
+      {
+        "name": "Topup",
+        "covers": "client encrypts the amount (Keyring.encrypt, Base64, JSON) → POST /topup → server reads the account from SQLite, loads the public context (cached after the first request), runs crypto.topup, writes the new balance and commits → client decodes and decrypts the new balance",
+        "fast": {
+          "n": 30,
+          "median_ms": 83.917,
+          "p95_ms": 96.3665,
+          "min_ms": 81.5162,
+          "max_ms": 96.9863,
+          "samples_ms": [83.9756, 83.7307, 83.7009, 96.3588, 87.9451, 83.4288, 82.9357, 96.9863, 85.3485, 82.8209, 83.0031, 84.4024, 83.5465, 83.8584, 89.8102, 82.5263, 83.1201, 86.7062, 82.8051, 83.8243, 85.4449, 86.2485, 82.5516, 81.5162, 85.2193, 86.8011, 85.2846, 84.2584, 96.3665, 81.8065]
+        },
+        "precise": {
+          "n": 30,
+          "median_ms": 148.0782,
+          "p95_ms": 157.1045,
+          "min_ms": 140.6519,
+          "max_ms": 158.7079,
+          "samples_ms": [152.5892, 147.7134, 150.9061, 146.7752, 156.789, 141.7281, 149.7021, 147.0296, 140.6519, 143.543, 154.6122, 151.2541, 145.3481, 155.9382, 146.56, 145.549, 148.1104, 147.0115, 146.7228, 149.4381, 149.1693, 147.9041, 153.8853, 148.0459, 146.259, 149.7712, 146.9006, 150.7784, 158.7079, 157.1045]
+        }
+      },
+      {
+        "name": "Transact",
+        "covers": "client encrypts quantity and metadata (Keyring.encrypt, Base64, JSON) → POST /transact → server looks up the product and discount, runs crypto.transact, updates the balance, inserts the transaction and commits → client decodes and decrypts the bill and the new balance",
+        "fast": {
+          "n": 30,
+          "median_ms": 116.7041,
+          "p95_ms": 123.9584,
+          "min_ms": 110.2607,
+          "max_ms": 127.1924,
+          "samples_ms": [114.5291, 112.4502, 123.6504, 127.1924, 122.9068, 114.6326, 117.0543, 116.9968, 110.4274, 121.2258, 114.1657, 113.5852, 118.6002, 110.2607, 112.7849, 114.53, 122.2584, 115.5069, 117.2794, 121.5956, 114.7432, 116.4115, 123.9584, 120.5856, 117.5508, 118.5007, 115.9777, 115.5227, 120.5657, 113.6294]
+        },
+        "precise": {
+          "n": 30,
+          "median_ms": 214.2671,
+          "p95_ms": 222.681,
+          "min_ms": 135.2949,
+          "max_ms": 244.8511,
+          "samples_ms": [210.5793, 217.7309, 212.5797, 207.8093, 207.0578, 211.4345, 222.3099, 215.6036, 135.2949, 217.1933, 212.7991, 208.6818, 216.4213, 222.681, 219.8025, 217.1842, 205.7209, 214.7353, 209.1568, 210.845, 220.958, 221.0333, 204.054, 222.481, 208.5562, 211.8567, 213.7989, 244.8511, 221.0104, 215.7062]
+        }
+      }
+    ],
+    "main transaction flow": [
+      {
+        "name": "bill of the last Transact",
+        "covers": "decrypted result vs the exact Decimal value, with limit = floor + rate x amount moved",
+        "fast": {
+          "expected": 22000.0,
+          "raw": 22000.018122819598,
+          "error": 0.018122819598,
+          "limit": 0.054,
+          "within_limit": true
+        },
+        "precise": {
+          "expected": 22000.0,
+          "raw": 22000.000100180474,
+          "error": 0.000100180474,
+          "limit": 0.00122,
+          "within_limit": true
+        }
+      },
+      {
+        "name": "balance after 35 x (Topup, Transact)",
+        "covers": "decrypted result vs the exact Decimal value, with limit = floor + rate x amount moved",
+        "fast": {
+          "expected": 980000.0,
+          "raw": 979999.3661507413,
+          "error": 0.6338492587,
+          "limit": 5.05,
+          "within_limit": true
+        },
+        "precise": {
+          "expected": 980000.0,
+          "raw": 979999.9964933621,
+          "error": 0.0035066379,
+          "limit": 0.0262,
+          "within_limit": true
+        }
+      }
+    ]
+  },
+  "failures": []
+}

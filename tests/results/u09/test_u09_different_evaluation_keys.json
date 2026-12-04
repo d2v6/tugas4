@@ -1,0 +1,172 @@
+{
+  "test": "test_u09_different_evaluation_keys",
+  "started": "2026-12-05 00:07:34",
+  "result": "PASS",
+  "records": {
+    "mixed context passes server checks": [
+      {
+        "profile": "fast",
+        "check": "public context with A's public key and B's relinearization key",
+        "accepted_by_server_as_profile": "fast",
+        "public_key_is_A": true,
+        "relin_key_is_A": false
+      },
+      {
+        "profile": "precise",
+        "check": "public context with A's public key and B's relinearization key",
+        "accepted_by_server_as_profile": "precise",
+        "public_key_is_A": true,
+        "relin_key_is_A": false
+      }
+    ],
+    "foreign relin key breaks multiplication": [
+      {
+        "profile": "fast",
+        "check": "own key: 3 x 4",
+        "expected": 12.0,
+        "raw": 12.000001607738957,
+        "error": 1.607738957e-06,
+        "limit": 0.010024,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "foreign key: 3 x 4",
+        "expected": 12.0,
+        "raw": 1.2728756350577296e+28,
+        "error": 1.2728756350577296e+28,
+        "limit": 0.010024,
+        "within_limit": false
+      },
+      {
+        "profile": "fast",
+        "check": "own key: bill",
+        "expected": 22000.0,
+        "raw": 22000.01808948634,
+        "error": 0.01808948634,
+        "limit": 0.054,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "own key: balance",
+        "expected": 78000.0,
+        "raw": 77999.98191051507,
+        "error": 0.01808948493,
+        "limit": 0.054,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "foreign key: bill",
+        "expected": 22000.0,
+        "raw": 1.2779266867836506e+16,
+        "error": 1.2779266867814506e+16,
+        "limit": 0.054,
+        "within_limit": false
+      },
+      {
+        "profile": "fast",
+        "check": "foreign key: balance",
+        "expected": 78000.0,
+        "raw": -1.2779266867736506e+16,
+        "error": 1.2779266867814506e+16,
+        "limit": 0.054,
+        "within_limit": false
+      },
+      {
+        "profile": "precise",
+        "check": "own key: 3 x 4",
+        "expected": 12.0,
+        "raw": 12.00000002304992,
+        "error": 2.304992e-08,
+        "limit": 0.00100012,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "foreign key: 3 x 4",
+        "expected": 12.0,
+        "raw": -1.5773311134309158e+34,
+        "error": 1.5773311134309158e+34,
+        "limit": 0.00100012,
+        "within_limit": false
+      },
+      {
+        "profile": "precise",
+        "check": "own key: bill",
+        "expected": 22000.0,
+        "raw": 22000.000100204958,
+        "error": 0.000100204958,
+        "limit": 0.00122,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "own key: balance",
+        "expected": 78000.0,
+        "raw": 77999.99989979506,
+        "error": 0.00010020494,
+        "limit": 0.00122,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "foreign key: bill",
+        "expected": 22000.0,
+        "raw": 1.5720842582094356e+18,
+        "error": 1.5720842582094136e+18,
+        "limit": 0.00122,
+        "within_limit": false
+      },
+      {
+        "profile": "precise",
+        "check": "foreign key: balance",
+        "expected": 78000.0,
+        "raw": -1.5720842582093373e+18,
+        "error": 1.5720842582094154e+18,
+        "limit": 0.00122,
+        "within_limit": false
+      }
+    ],
+    "foreign relin key unused without multiplication": [
+      {
+        "profile": "fast",
+        "check": "foreign key: topup 100000 + 250.5",
+        "expected": 100250.5,
+        "raw": 100250.50000000019,
+        "error": 1.9e-10,
+        "limit": 0.010501,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "foreign key: 3 x plaintext 4",
+        "expected": 12.0,
+        "raw": 12.000001607420426,
+        "error": 1.607420426e-06,
+        "limit": 0.010024,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "foreign key: topup 100000 + 250.5",
+        "expected": 100250.5,
+        "raw": 100250.5,
+        "error": 0.0,
+        "limit": 0.001002505,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "foreign key: 3 x plaintext 4",
+        "expected": 12.0,
+        "raw": 12.000000023044144,
+        "error": 2.3044144e-08,
+        "limit": 0.00100012,
+        "within_limit": true
+      }
+    ]
+  },
+  "failures": []
+}

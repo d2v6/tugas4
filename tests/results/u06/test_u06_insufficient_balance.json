@@ -1,0 +1,205 @@
+{
+  "test": "test_u06_insufficient_balance",
+  "started": "2026-12-05 00:07:23",
+  "result": "FAIL",
+  "records": {
+    "bill above balance": [
+      {
+        "profile": "fast",
+        "check": "Cheesecake x1 (bill 18000) bought with balance 10000",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u06-over-fast",
+          "product_id": 3,
+          "discount_code": null,
+          "quantity_ct": "CgEBEsuwGV6hEAQDAgAAS1gGAAAAAAAotS/9oGEACAA0UQ1u/Z+EaioQkB7mcLRJ… (554,448 chars)",
+          "metadata_ct": "CgEDEuWxGV6hEAQDAgAA5VgGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7m0jbJ… (554,652 chars)"
+        },
+        "received": {
+          "tx_id": "918f8ca5-9cb1-4dde-83df-4b81ef52c730",
+          "user_id": "u06-over-fast",
+          "created_at": "2026-12-04T17:07:24.148Z",
+          "bill_ct": "CgEBEqOnDV6hEAQDAgAAo1MDAAAAAAAotS/9oGEABACUUA1u/V9/aioQkB7mQfkr… (290,716 chars)",
+          "balance_ct": "CgEBEu+oDV6hEAQDAgAAb1QDAAAAAAAotS/9oGEABACcUQ1u/Z+HaioQkB7mCFCm… (290,988 chars)",
+          "eval_ms": {
+            "encrypt_price": 4.006379000202287,
+            "encrypt_discount": 3.6302169974078424,
+            "encrypt_cut": 3.6807319993386045,
+            "mult_relin_rescale_1": 3.7892879990977235,
+            "mult_relin_rescale_2": 2.7465140010463074,
+            "sub_cut": 0.11356300092302263,
+            "sub_balance": 0.11003800318576396
+          }
+        }
+      },
+      {
+        "profile": "fast",
+        "check": "bill",
+        "expected": 18000.0,
+        "raw": 18000.014480292848,
+        "error": 0.014480292848,
+        "limit": 0.046,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "balance 10000 - 18000",
+        "expected": -8000.0,
+        "raw": -8000.014480292779,
+        "error": 0.014480292779,
+        "limit": 0.046,
+        "within_limit": true,
+        "gui_flags_negative": true
+      },
+      {
+        "profile": "fast",
+        "check": "server state after the purchase",
+        "stored_balance_equals_response": true,
+        "history_tx_ids": [
+          "918f8ca5-9cb1-4dde-83df-4b81ef52c730"
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "Coffee x2 with HEMAT10 (bill 14400) bought with balance -8000",
+        "request": "POST /transact",
+        "tx_id": "506724c1-4069-4c42-999d-47b14629553e"
+      },
+      {
+        "profile": "fast",
+        "check": "bill",
+        "expected": 14400.0,
+        "raw": 14400.011585521643,
+        "error": 0.011585521643,
+        "limit": 0.0388,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "balance -8000 - 14400",
+        "expected": -22400.0,
+        "raw": -22400.02606581442,
+        "error": 0.02606581442,
+        "limit": 0.0748,
+        "within_limit": true,
+        "gui_flags_negative": true
+      },
+      {
+        "profile": "precise",
+        "check": "Cheesecake x1 (bill 18000) bought with balance 10000",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u06-over-precise",
+          "product_id": 3,
+          "discount_code": null,
+          "quantity_ct": "CgEBEpuTO16hEAQDAgAAm8kOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,176 chars)",
+          "metadata_ct": "CgEDEu+RO16hEAQDAgAA78gOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,291,948 chars)"
+        },
+        "received": {
+          "tx_id": "262b2f36-2277-4079-9c4d-6b2264fce7d7",
+          "user_id": "u06-over-precise",
+          "created_at": "2026-12-04T17:07:25.080Z",
+          "bill_ct": "CgEBEtSxHl6hEAQDAgAA1JgHAAAAAAAotS/9oGEACAAAABDQKNaZ9FORkzH285eh… (663,856 chars)",
+          "balance_ct": "CgEBEvOxHl6hEAQDAgAA85gHAAAAAAAotS/9oGEACAAAABDQKNaZ9FORkzH285eh… (663,900 chars)",
+          "eval_ms": {
+            "encrypt_price": 9.369214996695518,
+            "encrypt_discount": 8.482713004923426,
+            "encrypt_cut": 7.486255002731923,
+            "mult_relin_rescale_1": 8.65849299589172,
+            "mult_relin_rescale_2": 6.554058003530372,
+            "sub_cut": 0.2237879962194711,
+            "sub_balance": 0.22788199567003176
+          }
+        }
+      },
+      {
+        "profile": "precise",
+        "check": "bill",
+        "expected": 18000.0,
+        "raw": 18000.00008011429,
+        "error": 8.011429e-05,
+        "limit": 0.00118,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "balance 10000 - 18000",
+        "expected": -8000.0,
+        "raw": -8000.00008011429,
+        "error": 8.011429e-05,
+        "limit": 0.00118,
+        "within_limit": true,
+        "gui_flags_negative": true
+      },
+      {
+        "profile": "precise",
+        "check": "server state after the purchase",
+        "stored_balance_equals_response": true,
+        "history_tx_ids": [
+          "262b2f36-2277-4079-9c4d-6b2264fce7d7"
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "Coffee x2 with HEMAT10 (bill 14400) bought with balance -8000",
+        "request": "POST /transact",
+        "tx_id": "efccd0d0-dfd2-47b4-a535-a78c102edb8f"
+      },
+      {
+        "profile": "precise",
+        "check": "bill",
+        "expected": 14400.0,
+        "raw": 14400.000064149319,
+        "error": 6.4149319e-05,
+        "limit": 0.001144,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "balance -8000 - 14400",
+        "expected": -22400.0,
+        "raw": -22400.000144263606,
+        "error": 0.000144263606,
+        "limit": 0.001324,
+        "within_limit": true,
+        "gui_flags_negative": true
+      }
+    ],
+    "bill equal to balance": [
+      {
+        "profile": "fast",
+        "check": "balance 22000 - 22000 (Strawberry Cake x2 with COMBO)",
+        "expected": 0.0,
+        "raw": -0.01809338789499983,
+        "error": 0.01809338789499983,
+        "limit": 0.054,
+        "within_limit": true,
+        "raw_below_zero": true,
+        "gui_flags_negative": true
+      },
+      {
+        "profile": "precise",
+        "check": "balance 22000 - 22000 (Strawberry Cake x2 with COMBO)",
+        "expected": 0.0,
+        "raw": -0.00010016853666731525,
+        "error": 0.00010016853666731525,
+        "limit": 0.00122,
+        "within_limit": true,
+        "raw_below_zero": true,
+        "gui_flags_negative": false
+      }
+    ]
+  },
+  "failures": [
+    {
+      "type": "FAIL",
+      "test": "test_u06_insufficient_balance (test_batas_evaluasi_n_masukan_tidak_valid.EvaluationLimitAndInvalidInputTests.test_u06_insufficient_balance) (profile='fast', scenario='bill equal to balance')",
+      "traceback": [
+        "Traceback (most recent call last):",
+        "  File \"tests/test_batas_evaluasi_n_masukan_tidak_valid.py\", line 285, in test_u06_insufficient_balance",
+        "    self.assertFalse(gui_flags_negative(balance), \"the GUI flags a zero balance as negative\")",
+        "AssertionError: True is not false : the GUI flags a zero balance as negative"
+      ]
+    }
+  ]
+}

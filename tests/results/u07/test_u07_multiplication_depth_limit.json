@@ -1,0 +1,256 @@
+{
+  "test": "test_u07_multiplication_depth_limit",
+  "started": "2026-12-05 00:07:26",
+  "result": "PASS",
+  "records": {
+    "depth limit with small values": [
+      {
+        "profile": "fast",
+        "check": "parameters",
+        "coeff_mod_bit_sizes": [
+          50,
+          40,
+          40,
+          40,
+          48
+        ],
+        "global_scale_bits": 40,
+        "top_level": 3
+      },
+      {
+        "profile": "fast",
+        "check": "1.5^1",
+        "expected": 1.5,
+        "raw": 1.5000000001331335,
+        "error": 1.331335e-10,
+        "limit": 0.010003,
+        "within_limit": true,
+        "multiplications": 0,
+        "level": 3,
+        "scale": "2^40"
+      },
+      {
+        "profile": "fast",
+        "check": "1.5^2",
+        "expected": 2.25,
+        "raw": 2.2500003023765514,
+        "error": 3.023765514e-07,
+        "limit": 0.0100045,
+        "within_limit": true,
+        "multiplications": 1,
+        "level": 2,
+        "scale": "2^40"
+      },
+      {
+        "profile": "fast",
+        "check": "1.5^3",
+        "expected": 3.375,
+        "raw": 3.3750027168992367,
+        "error": 2.7168992367e-06,
+        "limit": 0.01000675,
+        "within_limit": true,
+        "multiplications": 2,
+        "level": 1,
+        "scale": "2^40"
+      },
+      {
+        "profile": "fast",
+        "check": "1.5^4",
+        "expected": 5.0625,
+        "raw": 5.062507771378702,
+        "error": 7.771378702e-06,
+        "limit": 0.010010125,
+        "within_limit": true,
+        "multiplications": 3,
+        "level": 0,
+        "scale": "2^40"
+      },
+      {
+        "profile": "fast",
+        "check": "1.5^5",
+        "multiplications": 4,
+        "rejected_by_library": "scale out of bounds"
+      },
+      {
+        "profile": "precise",
+        "check": "parameters",
+        "coeff_mod_bit_sizes": [
+          60,
+          50,
+          50,
+          50,
+          60
+        ],
+        "global_scale_bits": 50,
+        "top_level": 3
+      },
+      {
+        "profile": "precise",
+        "check": "1.5^1",
+        "expected": 1.5,
+        "raw": 1.4999999999984108,
+        "error": 1.5892e-12,
+        "limit": 0.001000015,
+        "within_limit": true,
+        "multiplications": 0,
+        "level": 3,
+        "scale": "2^50"
+      },
+      {
+        "profile": "precise",
+        "check": "1.5^2",
+        "expected": 2.25,
+        "raw": 2.2500000043150616,
+        "error": 4.3150616e-09,
+        "limit": 0.0010000225,
+        "within_limit": true,
+        "multiplications": 1,
+        "level": 2,
+        "scale": "2^50"
+      },
+      {
+        "profile": "precise",
+        "check": "1.5^3",
+        "expected": 3.375,
+        "raw": 3.3750000150103205,
+        "error": 1.50103205e-08,
+        "limit": 0.00100003375,
+        "within_limit": true,
+        "multiplications": 2,
+        "level": 1,
+        "scale": "2^50"
+      },
+      {
+        "profile": "precise",
+        "check": "1.5^4",
+        "expected": 5.0625,
+        "raw": 5.06250003608478,
+        "error": 3.608478e-08,
+        "limit": 0.001000050625,
+        "within_limit": true,
+        "multiplications": 3,
+        "level": 0,
+        "scale": "2^50"
+      },
+      {
+        "profile": "precise",
+        "check": "1.5^5",
+        "multiplications": 4,
+        "rejected_by_library": "scale out of bounds"
+      }
+    ],
+    "bill values overflow the last level": [
+      {
+        "profile": "fast",
+        "check": "2 x 12500",
+        "expected": 25000.0,
+        "raw": 25000.00337599896,
+        "error": 0.00337599896,
+        "limit": 0.06,
+        "within_limit": true,
+        "level": 2,
+        "scale": "2^40"
+      },
+      {
+        "profile": "fast",
+        "check": "2 x 12500 x 0.9",
+        "expected": 22500.0,
+        "raw": 22500.018074042542,
+        "error": 0.018074042542,
+        "limit": 0.055,
+        "within_limit": true,
+        "level": 1,
+        "scale": "2^40"
+      },
+      {
+        "profile": "fast",
+        "check": "level 0 capacity",
+        "q0_bits": 50,
+        "global_scale_bits": 40,
+        "wrap_period": 1023.9999999850997,
+        "max_abs_value": 511.9999999925499
+      },
+      {
+        "profile": "fast",
+        "check": "2 x 12500 x 0.9 x 2",
+        "expected": 45000.0,
+        "raw": -55.931107240759545,
+        "error": 45055.93110724076,
+        "limit": 0.1,
+        "within_limit": false,
+        "level": 0
+      },
+      {
+        "profile": "fast",
+        "check": "2 x 12500 x 0.9 x 2, reference wrapped modulo the level 0 period",
+        "expected": -55.999999344388925,
+        "raw": -55.931107240759545,
+        "error": 0.06889210362938024,
+        "limit": 0.1,
+        "within_limit": true,
+        "level": 0
+      },
+      {
+        "profile": "fast",
+        "check": "2 x 12500 x 0.9 x 2 x 2",
+        "rejected_by_library": "scale out of bounds"
+      },
+      {
+        "profile": "precise",
+        "check": "2 x 12500",
+        "expected": 25000.0,
+        "raw": 25000.00004802526,
+        "error": 4.802526e-05,
+        "limit": 0.00125,
+        "within_limit": true,
+        "level": 2,
+        "scale": "2^50"
+      },
+      {
+        "profile": "precise",
+        "check": "2 x 12500 x 0.9",
+        "expected": 22500.0,
+        "raw": 22500.000100189183,
+        "error": 0.000100189183,
+        "limit": 0.001225,
+        "within_limit": true,
+        "level": 1,
+        "scale": "2^50"
+      },
+      {
+        "profile": "precise",
+        "check": "level 0 capacity",
+        "q0_bits": 60,
+        "global_scale_bits": 50,
+        "wrap_period": 1023.9999999998545,
+        "max_abs_value": 511.99999999992724
+      },
+      {
+        "profile": "precise",
+        "check": "2 x 12500 x 0.9 x 2",
+        "expected": 45000.0,
+        "raw": -55.99967912091776,
+        "error": 45055.99967912092,
+        "limit": 0.00145,
+        "within_limit": false,
+        "level": 0
+      },
+      {
+        "profile": "precise",
+        "check": "2 x 12500 x 0.9 x 2, reference wrapped modulo the level 0 period",
+        "expected": -55.99999999359719,
+        "raw": -55.99967912091776,
+        "error": 0.0003208726794363794,
+        "limit": 0.00145,
+        "within_limit": true,
+        "level": 0
+      },
+      {
+        "profile": "precise",
+        "check": "2 x 12500 x 0.9 x 2 x 2",
+        "rejected_by_library": "scale out of bounds"
+      }
+    ]
+  },
+  "failures": []
+}

@@ -1,0 +1,626 @@
+{
+  "test": "test_u08_invalid_payload_and_ciphertext",
+  "started": "2026-12-05 00:07:27",
+  "result": "PASS",
+  "records": {
+    "invalid JSON and types": [
+      {
+        "profile": "fast",
+        "check": "malformed JSON",
+        "request": "POST /topup",
+        "sent": "{\"user_id\": \"u08-types\", \"amount_ct\": ",
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.38: JSON decode error"
+      },
+      {
+        "profile": "fast",
+        "check": "JSON array instead of object",
+        "request": "POST /topup",
+        "sent": [
+          "u08-types",
+          "CgEBEvKsGV6hEAQDAgAAclYGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7mEOEQ… (553,816 chars)"
+        ],
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body: Input should be a valid dictionary or object to extract fields from"
+      },
+      {
+        "profile": "fast",
+        "check": "amount_ct is a number",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-types",
+          "amount_ct": 1000
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.amount_ct: Input should be a valid string"
+      },
+      {
+        "profile": "fast",
+        "check": "user_id is a number",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": 123,
+          "amount_ct": "CgEBEvKsGV6hEAQDAgAAclYGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7mEOEQ… (553,816 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.user_id: Input should be a valid string"
+      },
+      {
+        "profile": "fast",
+        "check": "missing amount_ct",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-types"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.amount_ct: Field required"
+      },
+      {
+        "profile": "fast",
+        "check": "extra plaintext amount field",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-types",
+          "amount_ct": "CgEBEvKsGV6hEAQDAgAAclYGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7mEOEQ… (553,816 chars)",
+          "amount": 1000
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.amount: Extra inputs are not permitted"
+      },
+      {
+        "profile": "fast",
+        "check": "product_id is a string",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-types",
+          "product_id": "1",
+          "discount_code": null,
+          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
+          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.product_id: Input should be a valid integer"
+      },
+      {
+        "profile": "fast",
+        "check": "discount_code is a number",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-types",
+          "product_id": 1,
+          "discount_code": 3,
+          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
+          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "body.discount_code: Input should be a valid string"
+      },
+      {
+        "profile": "fast",
+        "check": "unknown product_id",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-types",
+          "product_id": 999,
+          "discount_code": null,
+          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
+          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Unknown product_id 999"
+      },
+      {
+        "profile": "fast",
+        "check": "unknown discount_code",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-types",
+          "product_id": 1,
+          "discount_code": "GRATIS",
+          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
+          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Unknown discount_code 'GRATIS'"
+      }
+    ],
+    "invalid Base64 and unloadable ciphertexts": [
+      {
+        "profile": "fast",
+        "check": "topup: invalid Base64",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-binary",
+          "amount_ct": "@@not-base64@@"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Invalid Base64: Only base64 data is allowed"
+      },
+      {
+        "profile": "fast",
+        "check": "topup: Base64 of non-ciphertext bytes",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-binary",
+          "amount_ct": "dGhpcyBpcyBub3QgYSBjaXBoZXJ0ZXh0IHRoaXMgaXMgbm90IGEgY2lwaGVydGV4… (1,336 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Ciphertext could not be loaded for this context: failed to parse CKKS stream"
+      },
+      {
+        "profile": "fast",
+        "check": "topup: truncated ciphertext",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-binary",
+          "amount_ct": "CgEBEoCvGV6hEAQDAgAAgFcGAAAAAAAotS/9oGEACAB0UA1u/Z9+aioQkB7mUYRo… (277,088 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Ciphertext could not be loaded for this context: failed to parse CKKS stream"
+      },
+      {
+        "profile": "fast",
+        "check": "topup: two encrypted values",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-binary",
+          "amount_ct": "CgECEryvGV6hEAQDAgAAvFcGAAAAAAAotS/9oGEACAB0UA1u/Z9+aioQkB7mkuHc… (554,256 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Expected 1 encrypted value(s), got 2"
+      },
+      {
+        "profile": "fast",
+        "check": "topup: not freshly encrypted",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-binary",
+          "amount_ct": "CgEBEv2kE16hEAQDAgAAfdIEAAAAAAAotS/9oGEABgB0Tw2O/V93aioQkB7mw9Oe… (421,396 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Input ciphertext must be freshly encrypted (top level)"
+      },
+      {
+        "profile": "fast",
+        "check": "topup: ciphertext from the precise profile",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-binary",
+          "amount_ct": "CgEBEoiUO16hEAQDAgAACMoOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,320 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Ciphertext could not be loaded for this context: ciphertext data is invalid"
+      },
+      {
+        "profile": "fast",
+        "check": "transact: quantity_ct invalid Base64",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-binary",
+          "product_id": 1,
+          "discount_code": null,
+          "quantity_ct": "!!!!",
+          "metadata_ct": "CgEDEpOqGV6hEAQDAgAAE1UGAAAAAAAotS/9oGEACAD8Tg1u/d9yaioQkB7mkmpX… (553,348 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Invalid Base64: Only base64 data is allowed"
+      },
+      {
+        "profile": "fast",
+        "check": "transact: metadata_ct with one value",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-binary",
+          "product_id": 1,
+          "discount_code": null,
+          "quantity_ct": "CgEBEv2wGV6hEAQDAgAAfVgGAAAAAAAotS/9oGEACADMTg1u/V9xaioQkB7moDpB… (554,516 chars)",
+          "metadata_ct": "CgEBEpepGV6hEAQDAgAAl1QGAAAAAAAotS/9oGEACAAkTw1u/R90aioQkB7m8HwN… (553,184 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Expected 3 encrypted value(s), got 1"
+      },
+      {
+        "profile": "fast",
+        "check": "transact: metadata_ct non-ciphertext bytes",
+        "request": "POST /transact",
+        "sent": {
+          "user_id": "u08-binary",
+          "product_id": 1,
+          "discount_code": null,
+          "quantity_ct": "CgEBEv2wGV6hEAQDAgAAfVgGAAAAAAAotS/9oGEACADMTg1u/V9xaioQkB7moDpB… (554,516 chars)",
+          "metadata_ct": "dGhpcyBpcyBub3QgYSBjaXBoZXJ0ZXh0IHRoaXMgaXMgbm90IGEgY2lwaGVydGV4… (1,336 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Ciphertext could not be loaded for this context: failed to parse CKKS stream"
+      },
+      {
+        "profile": "fast",
+        "check": "activate: public_context invalid Base64",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u08-new",
+          "params": {
+            "poly_modulus_degree": 8192,
+            "coeff_mod_bit_sizes": [
+              50,
+              40,
+              40,
+              40,
+              48
+            ],
+            "global_scale_bits": 40
+          },
+          "public_context": "%%%%",
+          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Invalid Base64: Only base64 data is allowed"
+      },
+      {
+        "profile": "fast",
+        "check": "activate: public_context non-context bytes",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u08-new",
+          "params": {
+            "poly_modulus_degree": 8192,
+            "coeff_mod_bit_sizes": [
+              50,
+              40,
+              40,
+              40,
+              48
+            ],
+            "global_scale_bits": 40
+          },
+          "public_context": "dGhpcyBpcyBub3QgYSBjaXBoZXJ0ZXh0IHRoaXMgaXMgbm90IGEgY2lwaGVydGV4… (1,336 chars)",
+          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Public context could not be loaded: failed to parse stream"
+      },
+      {
+        "profile": "fast",
+        "check": "activate: context includes the secret key",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u08-new",
+          "params": {
+            "poly_modulus_degree": 8192,
+            "coeff_mod_bit_sizes": [
+              50,
+              40,
+              40,
+              40,
+              48
+            ],
+            "global_scale_bits": 40
+          },
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (1,055,648 chars)",
+          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Context contains a secret key; the server must not receive it"
+      },
+      {
+        "profile": "fast",
+        "check": "activate: params do not match the context",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u08-new",
+          "params": {
+            "poly_modulus_degree": 16384,
+            "coeff_mod_bit_sizes": [
+              60,
+              50,
+              50,
+              50,
+              60
+            ],
+            "global_scale_bits": 50
+          },
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,523,012 chars)",
+          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Declared params {'poly_modulus_degree': 16384, 'coeff_mod_bit_sizes': [60, 50, 50, 50, 60], 'global_scale_bits': 50} do not match the context {'poly_modulus_degree': 8192, 'coeff_mod_bit_sizes': [50, 40, 40, 40, 48], 'global_scale_bits': 40}"
+      },
+      {
+        "profile": "fast",
+        "check": "activate: balance_ct with two values",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u08-new",
+          "params": {
+            "poly_modulus_degree": 8192,
+            "coeff_mod_bit_sizes": [
+              50,
+              40,
+              40,
+              40,
+              48
+            ],
+            "global_scale_bits": 40
+          },
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,523,012 chars)",
+          "balance_ct": "CgECEqCtGV6hEAQDAgAAoFYGAAAAAAAotS/9oGEACABMUA1u/V99aioQkB7mcAG+… (553,880 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Expected 1 encrypted value(s), got 2"
+      }
+    ],
+    "bit flips that still load": [
+      {
+        "profile": "fast",
+        "check": "single-bit flips of Enc(250)",
+        "ciphertext_bytes": 415378,
+        "flips": 135,
+        "outcomes": {
+          "rejected": 74,
+          "loaded, value unchanged": 11,
+          "loaded, value changed": 50
+        },
+        "rejection_reasons": {
+          "failed to parse CKKS stream": 6,
+          "Expected 1 encrypted value(s), got 0": 1,
+          "loaded SEALHeader is invalid": 5,
+          "incompatible version": 2,
+          "SEALHeader.size exceeds available input": 8,
+          "I/O error": 35,
+          "ciphertext data is invalid": 17
+        },
+        "first_offset": {
+          "rejected": 0,
+          "loaded, value unchanged": 13,
+          "loaded, value changed": 46
+        }
+      },
+      {
+        "profile": "fast",
+        "check": "flip at byte 0 sent to /topup",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-flip-fast",
+          "amount_ct": "CwEBEoKtGV6hEAQDAgAAglYGAAAAAAAotS/9oGEACACkUA1u/R+AaioQkB7mIFnl… (553,840 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Ciphertext could not be loaded for this context: failed to parse CKKS stream"
+      },
+      {
+        "profile": "fast",
+        "check": "flip at byte 46 sent to /topup",
+        "request": "POST /topup",
+        "http_status": 200,
+        "tampered_amount_decrypted": 3.831326981219096e+39
+      },
+      {
+        "profile": "fast",
+        "check": "balance after the accepted flip (honest result 1000 + 250)",
+        "expected": 1250.0,
+        "raw": 3.831326981219096e+39,
+        "error": 3.831326981219096e+39,
+        "limit": 0.0125,
+        "within_limit": false
+      },
+      {
+        "profile": "precise",
+        "check": "single-bit flips of Enc(250)",
+        "ciphertext_bytes": 969084,
+        "flips": 135,
+        "outcomes": {
+          "rejected": 73,
+          "loaded, value unchanged": 10,
+          "loaded, value changed": 52
+        },
+        "rejection_reasons": {
+          "failed to parse CKKS stream": 6,
+          "Expected 1 encrypted value(s), got 0": 1,
+          "loaded SEALHeader is invalid": 4,
+          "incompatible version": 2,
+          "SEALHeader.size exceeds available input": 7,
+          "I/O error": 13,
+          "ciphertext data is invalid": 40
+        },
+        "first_offset": {
+          "rejected": 0,
+          "loaded, value unchanged": 13,
+          "loaded, value changed": 15141
+        }
+      },
+      {
+        "profile": "precise",
+        "check": "flip at byte 0 sent to /topup",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-flip-precise",
+          "amount_ct": "CwEBEuySO16hEAQDAgAAbMkOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,112 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Ciphertext could not be loaded for this context: failed to parse CKKS stream"
+      },
+      {
+        "profile": "precise",
+        "check": "flip at byte 15141 sent to /topup",
+        "request": "POST /topup",
+        "http_status": 200,
+        "tampered_amount_decrypted": 1.0049769081106548e+50
+      },
+      {
+        "profile": "precise",
+        "check": "balance after the accepted flip (honest result 1000 + 250)",
+        "expected": 1250.0,
+        "raw": 1.0049769081106548e+50,
+        "error": 1.0049769081106548e+50,
+        "limit": 0.0010125,
+        "within_limit": false
+      }
+    ],
+    "homomorphic tampering": [
+      {
+        "profile": "fast",
+        "check": "attacker loads the public context from the /activate request",
+        "has_secret_key": false
+      },
+      {
+        "profile": "fast",
+        "check": "tampered top-up Enc(100) + Enc(999900)",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-eval-fast",
+          "amount_ct": "CgEBErGwGV6hEAQDAgAAMVgGAAAAAAAotS/9oGEACADcTw1u/d95aioQkB7mI4YH… (554,412 chars)"
+        },
+        "http_status": 200
+      },
+      {
+        "profile": "fast",
+        "check": "balance after Enc(100) + Enc(999900)",
+        "expected": 1001000.0,
+        "raw": 1000999.9999999999,
+        "error": 1e-10,
+        "limit": 2.01,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "tampered top-up Enc(0) - Enc(100)",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-eval-fast",
+          "amount_ct": "CgEBEoKzGV6hEAQDAgAAglkGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mEMOq… (554,864 chars)"
+        },
+        "http_status": 200
+      },
+      {
+        "profile": "fast",
+        "check": "balance after Enc(0) - Enc(100)",
+        "expected": 1000900.0,
+        "raw": 1000900.0000000023,
+        "error": 2.3e-09,
+        "limit": 0.0102,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "tampered top-up Enc(100) x 10000",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-eval-fast",
+          "amount_ct": "CgEBEsejE16hEAQDAgAAx9EEAAAAAAAotS/9oGEABgB0Tw2O/V93aioQkB7mgXPP… (421,152 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Input ciphertext must be freshly encrypted (top level)"
+      },
+      {
+        "profile": "precise",
+        "check": "attacker loads the public context from the /activate request",
+        "has_secret_key": false
+      },
+      {
+        "profile": "precise",
+        "check": "tampered top-up Enc(100) + Enc(999900)",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-eval-precise",
+          "amount_ct": "CgEBEqKTO16hEAQDAgAAoskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,184 chars)"
+        },
+        "http_status": 200
+      },
+      {
+        "profile": "precise",
+        "check": "balance after Enc(100) + Enc(999900)",
+        "expected": 1001000.0,
+        "raw": 1001000.0,
+        "error": 0.0,
+        "limit": 0.011,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "tampered top-up Enc(0) - Enc(100)",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-eval-precise",
+          "amount_ct": "CgEBEsKSO16hEAQDAgAAQskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,056 chars)"
+        },
+        "http_status": 200
+      },
+      {
+        "profile": "precise",
+        "check": "balance after Enc(0) - Enc(100)",
+        "expected": 1000900.0,
+        "raw": 1000900.0,
+        "error": 0.0,
+        "limit": 0.001001,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "tampered top-up Enc(100) x 10000",
+        "request": "POST /topup",
+        "sent": {
+          "user_id": "u08-eval-precise",
+          "amount_ct": "CgEBEsPiLF6hEAQDAgAAQzELAAAAAAAotS/9oGEADAAAABB8NTVxx9pQJnkXq1mA… (978,032 chars)"
+        },
+        "expected_status": 400,
+        "http_status": 400,
+        "database_unchanged": true,
+        "detail": "Input ciphertext must be freshly encrypted (top level)"
+      }
+    ]
+  },
+  "failures": []
+}

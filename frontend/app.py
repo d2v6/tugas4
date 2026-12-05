@@ -10,13 +10,13 @@ st.set_page_config(page_title="FHE Toko Daring", page_icon=":material/lock:", la
 
 # --- Helpers -----------------------------------------------------------------
 
-def rounded_amount(value: float) -> float:
-    return round(value, 2) or 0.0
+def rounded_amount(value: float) -> int:
+    return round(value)
 
 
 def money(value: float) -> str:
     value = rounded_amount(value)
-    return f"-Rp {abs(value):,.2f}" if value < 0 else f"Rp {value:,.2f}"
+    return f"-Rp {abs(value):,}" if value < 0 else f"Rp {value:,}"
 
 
 def short_json(obj, length: int = 48):
@@ -212,7 +212,7 @@ def topup_page():
     keyring = require_keyring()
     st.title("Top up")
     with st.form("topup"):
-        amount = st.number_input("Amount (Rp)", min_value=0.01, value=100000.0, step=1000.0, format="%.2f")
+        amount = st.number_input("Amount (Rp)", min_value=1, value=100000, step=1000, format="%d")
         submitted = st.form_submit_button("Encrypt and top up", type="primary")
     if submitted:
         result = call(api.topup, keyring, amount)

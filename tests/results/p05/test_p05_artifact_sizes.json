@@ -1,6 +1,6 @@
 {
   "test": "test_p05_artifact_sizes",
-  "started": "2026-12-05 01:51:56",
+  "started": "2026-12-05 19:08:16",
   "result": "PASS",
   "environment": {
     "cpu": "AMD Ryzen 9 6900HS with Radeon Graphics",
@@ -115,31 +115,31 @@
         "name": "secret key",
         "covers": "never leaves the client (Base64 size only for comparison)",
         "fast": {
-          "bytes": 263839,
-          "kib": 257.66,
-          "base64_bytes": 351788,
-          "base64_kib": 343.54
+          "bytes": 263586,
+          "kib": 257.41,
+          "base64_bytes": 351448,
+          "base64_kib": 343.21
         },
         "precise": {
-          "bytes": 615578,
-          "kib": 601.15,
-          "base64_bytes": 820772,
-          "base64_kib": 801.54
+          "bytes": 615699,
+          "kib": 601.27,
+          "base64_bytes": 820932,
+          "base64_kib": 801.69
         }
       },
       {
         "name": "public key",
         "covers": "sent to the server inside public_context",
         "fast": {
-          "bytes": 526403,
-          "kib": 514.07,
-          "base64_bytes": 701872,
-          "base64_kib": 685.42
+          "bytes": 527099,
+          "kib": 514.75,
+          "base64_bytes": 702800,
+          "base64_kib": 686.33
         },
         "precise": {
-          "bytes": 1231171,
-          "kib": 1202.32,
-          "base64_bytes": 1641564,
+          "bytes": 1231170,
+          "kib": 1202.31,
+          "base64_bytes": 1641560,
           "base64_kib": 1603.09
         }
       },
@@ -147,16 +147,16 @@
         "name": "relinearization key",
         "covers": "the only evaluation key, sent inside public_context (no Galois keys, since the app never rotates)",
         "fast": {
-          "bytes": 2114232,
-          "kib": 2064.68,
-          "base64_bytes": 2818976,
-          "base64_kib": 2752.91
+          "bytes": 2112832,
+          "kib": 2063.31,
+          "base64_bytes": 2817112,
+          "base64_kib": 2751.09
         },
         "precise": {
-          "bytes": 4925509,
-          "kib": 4810.07,
-          "base64_bytes": 6567348,
-          "base64_kib": 6413.43
+          "bytes": 4925155,
+          "kib": 4809.72,
+          "base64_bytes": 6566876,
+          "base64_kib": 6412.96
         }
       }
     ],
@@ -165,32 +165,32 @@
         "name": "secret.key on the client",
         "covers": "parameters, secret key and public key, written by crypto.save and never sent (Base64 size only for comparison). It has no relinearization key because TenSEAL remakes that from the secret key on load",
         "fast": {
-          "bytes": 790359,
-          "kib": 771.83,
-          "base64_bytes": 1053812,
-          "base64_kib": 1029.11
+          "bytes": 790802,
+          "kib": 772.27,
+          "base64_bytes": 1054404,
+          "base64_kib": 1029.69
         },
         "precise": {
-          "bytes": 1846871,
-          "kib": 1803.58,
-          "base64_bytes": 2462496,
-          "base64_kib": 2404.78
+          "bytes": 1846991,
+          "kib": 1803.7,
+          "base64_bytes": 2462656,
+          "base64_kib": 2404.94
         }
       },
       {
         "name": "public_context",
         "covers": "parameters, public key and relinearization key: public.key on the client, Base64 in the /activate request, binary in accounts.public_context on the server",
         "fast": {
-          "bytes": 2640748,
-          "kib": 2578.86,
-          "base64_bytes": 3521000,
-          "base64_kib": 3438.48
+          "bytes": 2640044,
+          "kib": 2578.17,
+          "base64_bytes": 3520060,
+          "base64_kib": 3437.56
         },
         "precise": {
-          "bytes": 6156798,
-          "kib": 6012.5,
-          "base64_bytes": 8209064,
-          "base64_kib": 8016.66
+          "bytes": 6156443,
+          "kib": 6012.15,
+          "base64_bytes": 8208592,
+          "base64_kib": 8016.2
         }
       }
     ],
@@ -199,17 +199,17 @@
         "name": "balance_ct at activation",
         "covers": "Enc(0), sent in /activate and stored",
         "fast": {
-          "bytes": 416097,
-          "kib": 406.34,
-          "base64_bytes": 554796,
-          "base64_kib": 541.79,
+          "bytes": 415466,
+          "kib": 405.73,
+          "base64_bytes": 553956,
+          "base64_kib": 540.97,
           "level": 3
         },
         "precise": {
-          "bytes": 969011,
-          "kib": 946.3,
-          "base64_bytes": 1292016,
-          "base64_kib": 1261.73,
+          "bytes": 969067,
+          "kib": 946.35,
+          "base64_bytes": 1292092,
+          "base64_kib": 1261.81,
           "level": 3
         }
       },
@@ -217,17 +217,17 @@
         "name": "amount_ct",
         "covers": "Enc(50000), sent in /topup",
         "fast": {
-          "bytes": 414925,
-          "kib": 405.2,
-          "base64_bytes": 553236,
-          "base64_kib": 540.27,
+          "bytes": 415072,
+          "kib": 405.34,
+          "base64_bytes": 553432,
+          "base64_kib": 540.46,
           "level": 3
         },
         "precise": {
-          "bytes": 968924,
-          "kib": 946.21,
-          "base64_bytes": 1291900,
-          "base64_kib": 1261.62,
+          "bytes": 968977,
+          "kib": 946.27,
+          "base64_bytes": 1291972,
+          "base64_kib": 1261.69,
           "level": 3
         }
       },
@@ -235,17 +235,17 @@
         "name": "balance_ct after Topup",
         "covers": "returned by /topup and stored in accounts",
         "fast": {
-          "bytes": 415602,
-          "kib": 405.86,
-          "base64_bytes": 554136,
-          "base64_kib": 541.15,
+          "bytes": 415947,
+          "kib": 406.2,
+          "base64_bytes": 554596,
+          "base64_kib": 541.6,
           "level": 3
         },
         "precise": {
-          "bytes": 968942,
-          "kib": 946.23,
-          "base64_bytes": 1291924,
-          "base64_kib": 1261.64,
+          "bytes": 969197,
+          "kib": 946.48,
+          "base64_bytes": 1292264,
+          "base64_kib": 1261.98,
           "level": 3
         }
       },
@@ -253,17 +253,17 @@
         "name": "quantity_ct",
         "covers": "Enc(2), sent in /transact",
         "fast": {
-          "bytes": 416149,
-          "kib": 406.4,
-          "base64_bytes": 554868,
-          "base64_kib": 541.86,
+          "bytes": 415009,
+          "kib": 405.28,
+          "base64_bytes": 553348,
+          "base64_kib": 540.38,
           "level": 3
         },
         "precise": {
-          "bytes": 969095,
-          "kib": 946.38,
-          "base64_bytes": 1292128,
-          "base64_kib": 1261.84,
+          "bytes": 969205,
+          "kib": 946.49,
+          "base64_bytes": 1292276,
+          "base64_kib": 1261.99,
           "level": 3
         }
       },
@@ -271,17 +271,17 @@
         "name": "metadata_ct",
         "covers": "Enc([1, 2, 3]), sent in /transact and stored in transactions",
         "fast": {
-          "bytes": 416008,
-          "kib": 406.26,
-          "base64_bytes": 554680,
-          "base64_kib": 541.68,
+          "bytes": 415442,
+          "kib": 405.71,
+          "base64_bytes": 553924,
+          "base64_kib": 540.94,
           "level": 3
         },
         "precise": {
-          "bytes": 969095,
-          "kib": 946.38,
-          "base64_bytes": 1292128,
-          "base64_kib": 1261.84,
+          "bytes": 969234,
+          "kib": 946.52,
+          "base64_bytes": 1292312,
+          "base64_kib": 1262.02,
           "level": 3
         }
       },
@@ -289,28 +289,10 @@
         "name": "bill_ct",
         "covers": "returned by /transact and stored in transactions",
         "fast": {
-          "bytes": 217956,
-          "kib": 212.85,
-          "base64_bytes": 290608,
-          "base64_kib": 283.8,
-          "level": 1
-        },
-        "precise": {
-          "bytes": 497918,
-          "kib": 486.25,
-          "base64_bytes": 663892,
-          "base64_kib": 648.33,
-          "level": 1
-        }
-      },
-      {
-        "name": "balance_ct after Transact",
-        "covers": "returned by /transact and stored in accounts",
-        "fast": {
-          "bytes": 218002,
-          "kib": 212.89,
-          "base64_bytes": 290672,
-          "base64_kib": 283.86,
+          "bytes": 217951,
+          "kib": 212.84,
+          "base64_bytes": 290604,
+          "base64_kib": 283.79,
           "level": 1
         },
         "precise": {
@@ -318,6 +300,24 @@
           "kib": 486.23,
           "base64_bytes": 663868,
           "base64_kib": 648.31,
+          "level": 1
+        }
+      },
+      {
+        "name": "balance_ct after Transact",
+        "covers": "returned by /transact and stored in accounts",
+        "fast": {
+          "bytes": 218091,
+          "kib": 212.98,
+          "base64_bytes": 290788,
+          "base64_kib": 283.97,
+          "level": 1
+        },
+        "precise": {
+          "bytes": 497958,
+          "kib": 486.29,
+          "base64_bytes": 663944,
+          "base64_kib": 648.38,
           "level": 1
         }
       }

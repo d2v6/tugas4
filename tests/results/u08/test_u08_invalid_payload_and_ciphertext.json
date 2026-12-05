@@ -1,6 +1,6 @@
 {
   "test": "test_u08_invalid_payload_and_ciphertext",
-  "started": "2026-12-05 00:07:27",
+  "started": "2026-12-05 19:06:54",
   "result": "PASS",
   "records": {
     "invalid JSON and types": [
@@ -20,7 +20,7 @@
         "request": "POST /topup",
         "sent": [
           "u08-types",
-          "CgEBEvKsGV6hEAQDAgAAclYGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7mEOEQ… (553,816 chars)"
+          "CgEBEuWxGV6hEAQDAgAA5VgGAAAAAAAotS/9oGEACADEUA1u/R+BaioQkB7mQeMR… (554,652 chars)"
         ],
         "expected_status": 400,
         "http_status": 400,
@@ -46,7 +46,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": 123,
-          "amount_ct": "CgEBEvKsGV6hEAQDAgAAclYGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7mEOEQ… (553,816 chars)"
+          "amount_ct": "CgEBEuWxGV6hEAQDAgAA5VgGAAAAAAAotS/9oGEACADEUA1u/R+BaioQkB7mQeMR… (554,652 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -71,7 +71,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-types",
-          "amount_ct": "CgEBEvKsGV6hEAQDAgAAclYGAAAAAAAotS/9oGEACABETw1u/R91aioQkB7mEOEQ… (553,816 chars)",
+          "amount_ct": "CgEBEuWxGV6hEAQDAgAA5VgGAAAAAAAotS/9oGEACADEUA1u/R+BaioQkB7mQeMR… (554,652 chars)",
           "amount": 1000
         },
         "expected_status": 400,
@@ -87,8 +87,8 @@
           "user_id": "u08-types",
           "product_id": "1",
           "discount_code": null,
-          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
-          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+          "quantity_ct": "CgEBEo6uGV6hEAQDAgAADlcGAAAAAAAotS/9oGEACAD0Tw1u/Z96aioQkB7mEChC… (554,024 chars)",
+          "metadata_ct": "CgEDEv2oGV6hEAQDAgAAfVQGAAAAAAAotS/9oGEACAB8Tw1u/d92aioQkB7mkmYN… (553,148 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -103,8 +103,8 @@
           "user_id": "u08-types",
           "product_id": 1,
           "discount_code": 3,
-          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
-          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+          "quantity_ct": "CgEBEo6uGV6hEAQDAgAADlcGAAAAAAAotS/9oGEACAD0Tw1u/Z96aioQkB7mEChC… (554,024 chars)",
+          "metadata_ct": "CgEDEv2oGV6hEAQDAgAAfVQGAAAAAAAotS/9oGEACAB8Tw1u/d92aioQkB7mkmYN… (553,148 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -119,8 +119,8 @@
           "user_id": "u08-types",
           "product_id": 999,
           "discount_code": null,
-          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
-          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+          "quantity_ct": "CgEBEo6uGV6hEAQDAgAADlcGAAAAAAAotS/9oGEACAD0Tw1u/Z96aioQkB7mEChC… (554,024 chars)",
+          "metadata_ct": "CgEDEv2oGV6hEAQDAgAAfVQGAAAAAAAotS/9oGEACAB8Tw1u/d92aioQkB7mkmYN… (553,148 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -135,8 +135,8 @@
           "user_id": "u08-types",
           "product_id": 1,
           "discount_code": "GRATIS",
-          "quantity_ct": "CgEBEuWrGV6hEAQDAgAA5VUGAAAAAAAotS/9oGEACABsUA1u/V9+aioQkB7mkg3Q… (553,628 chars)",
-          "metadata_ct": "CgEDEuipGV6hEAQDAgAA6FQGAAAAAAAotS/9oGEACAAUUQ1u/Z+DaioQkB7mkoMu… (553,292 chars)"
+          "quantity_ct": "CgEBEo6uGV6hEAQDAgAADlcGAAAAAAAotS/9oGEACAD0Tw1u/Z96aioQkB7mEChC… (554,024 chars)",
+          "metadata_ct": "CgEDEv2oGV6hEAQDAgAAfVQGAAAAAAAotS/9oGEACAB8Tw1u/d92aioQkB7mkmYN… (553,148 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -177,7 +177,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-binary",
-          "amount_ct": "CgEBEoCvGV6hEAQDAgAAgFcGAAAAAAAotS/9oGEACAB0UA1u/Z9+aioQkB7mUYRo… (277,088 chars)"
+          "amount_ct": "CgEBEvWrGV6hEAQDAgAA9VUGAAAAAAAotS/9oGEACAAUTw1u/Z9zaioQkB7m8EDk… (276,824 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -190,7 +190,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-binary",
-          "amount_ct": "CgECEryvGV6hEAQDAgAAvFcGAAAAAAAotS/9oGEACAB0UA1u/Z9+aioQkB7mkuHc… (554,256 chars)"
+          "amount_ct": "CgECEs6pGV6hEAQDAgAAzlQGAAAAAAAotS/9oGEACAAkTw1u/R90aioQkB7m4Z0G… (553,256 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -203,7 +203,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-binary",
-          "amount_ct": "CgEBEv2kE16hEAQDAgAAfdIEAAAAAAAotS/9oGEABgB0Tw2O/V93aioQkB7mw9Oe… (421,396 chars)"
+          "amount_ct": "CgEBEqKkE16hEAQDAgAAItIEAAAAAAAotS/9oGEABgCMTw2O/R94aioQkB7m0eyO… (421,272 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -216,7 +216,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-binary",
-          "amount_ct": "CgEBEoiUO16hEAQDAgAACMoOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,320 chars)"
+          "amount_ct": "CgEBEqGRO16hEAQDAgAAocgOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,291,844 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -232,7 +232,7 @@
           "product_id": 1,
           "discount_code": null,
           "quantity_ct": "!!!!",
-          "metadata_ct": "CgEDEpOqGV6hEAQDAgAAE1UGAAAAAAAotS/9oGEACAD8Tg1u/d9yaioQkB7mkmpX… (553,348 chars)"
+          "metadata_ct": "CgEDEoatGV6hEAQDAgAAhlYGAAAAAAAotS/9oGEACAB8Tw1u/d92aioQkB7mwUpZ… (553,844 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -247,8 +247,8 @@
           "user_id": "u08-binary",
           "product_id": 1,
           "discount_code": null,
-          "quantity_ct": "CgEBEv2wGV6hEAQDAgAAfVgGAAAAAAAotS/9oGEACADMTg1u/V9xaioQkB7moDpB… (554,516 chars)",
-          "metadata_ct": "CgEBEpepGV6hEAQDAgAAl1QGAAAAAAAotS/9oGEACAAkTw1u/R90aioQkB7m8HwN… (553,184 chars)"
+          "quantity_ct": "CgEBEs2wGV6hEAQDAgAATVgGAAAAAAAotS/9oGEACAAMTg1u/V9raioQkB7mEQb2… (554,452 chars)",
+          "metadata_ct": "CgEBEseqGV6hEAQDAgAAR1UGAAAAAAAotS/9oGEACABUTw1u/Z91aioQkB7mw/fC… (553,420 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -263,7 +263,7 @@
           "user_id": "u08-binary",
           "product_id": 1,
           "discount_code": null,
-          "quantity_ct": "CgEBEv2wGV6hEAQDAgAAfVgGAAAAAAAotS/9oGEACADMTg1u/V9xaioQkB7moDpB… (554,516 chars)",
+          "quantity_ct": "CgEBEs2wGV6hEAQDAgAATVgGAAAAAAAotS/9oGEACAAMTg1u/V9raioQkB7mEQb2… (554,452 chars)",
           "metadata_ct": "dGhpcyBpcyBub3QgYSBjaXBoZXJ0ZXh0IHRoaXMgaXMgbm90IGEgY2lwaGVydGV4… (1,336 chars)"
         },
         "expected_status": 400,
@@ -289,7 +289,7 @@
             "global_scale_bits": 40
           },
           "public_context": "%%%%",
-          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+          "balance_ct": "CgEBErOwGV6hEAQDAgAAM1gGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mg9c0… (554,416 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -314,7 +314,7 @@
             "global_scale_bits": 40
           },
           "public_context": "dGhpcyBpcyBub3QgYSBjaXBoZXJ0ZXh0IHRoaXMgaXMgbm90IGEgY2lwaGVydGV4… (1,336 chars)",
-          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+          "balance_ct": "CgEBErOwGV6hEAQDAgAAM1gGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mg9c0… (554,416 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -338,8 +338,8 @@
             ],
             "global_scale_bits": 40
           },
-          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (1,055,648 chars)",
-          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (1,054,536 chars)",
+          "balance_ct": "CgEBErOwGV6hEAQDAgAAM1gGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mg9c0… (554,416 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -363,8 +363,8 @@
             ],
             "global_scale_bits": 50
           },
-          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,523,012 chars)",
-          "balance_ct": "CgEBErKxGV6hEAQDAgAAslgGAAAAAAAotS/9oGEACACEUA1u/R9/aioQkB7mw/uP… (554,584 chars)"
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,522,132 chars)",
+          "balance_ct": "CgEBErOwGV6hEAQDAgAAM1gGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mg9c0… (554,416 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -388,8 +388,8 @@
             ],
             "global_scale_bits": 40
           },
-          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,523,012 chars)",
-          "balance_ct": "CgECEqCtGV6hEAQDAgAAoFYGAAAAAAAotS/9oGEACABMUA1u/V99aioQkB7mcAG+… (553,880 chars)"
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,522,132 chars)",
+          "balance_ct": "CgECEvGoGV6hEAQDAgAAcVQGAAAAAAAotS/9oGEACADUUA1u/Z+BaioQkB7mcCO7… (553,132 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -401,26 +401,26 @@
       {
         "profile": "fast",
         "check": "single-bit flips of Enc(250)",
-        "ciphertext_bytes": 415378,
+        "ciphertext_bytes": 415190,
         "flips": 135,
         "outcomes": {
-          "rejected": 74,
-          "loaded, value unchanged": 11,
-          "loaded, value changed": 50
+          "rejected": 76,
+          "loaded, value unchanged": 10,
+          "loaded, value changed": 49
         },
         "rejection_reasons": {
           "failed to parse CKKS stream": 6,
           "Expected 1 encrypted value(s), got 0": 1,
-          "loaded SEALHeader is invalid": 5,
+          "loaded SEALHeader is invalid": 4,
           "incompatible version": 2,
-          "SEALHeader.size exceeds available input": 8,
-          "I/O error": 35,
-          "ciphertext data is invalid": 17
+          "SEALHeader.size exceeds available input": 7,
+          "I/O error": 33,
+          "ciphertext data is invalid": 23
         },
         "first_offset": {
           "rejected": 0,
           "loaded, value unchanged": 13,
-          "loaded, value changed": 46
+          "loaded, value changed": 45
         }
       },
       {
@@ -429,7 +429,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-flip-fast",
-          "amount_ct": "CwEBEoKtGV6hEAQDAgAAglYGAAAAAAAotS/9oGEACACkUA1u/R+AaioQkB7mIFnl… (553,840 chars)"
+          "amount_ct": "CwEBEsarGV6hEAQDAgAAxlUGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mwyTR… (553,588 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -438,29 +438,29 @@
       },
       {
         "profile": "fast",
-        "check": "flip at byte 46 sent to /topup",
+        "check": "flip at byte 45 sent to /topup",
         "request": "POST /topup",
         "http_status": 200,
-        "tampered_amount_decrypted": 3.831326981219096e+39
+        "tampered_amount_decrypted": -1.12063726677234e+40
       },
       {
         "profile": "fast",
         "check": "balance after the accepted flip (honest result 1000 + 250)",
         "expected": 1250.0,
-        "raw": 3.831326981219096e+39,
-        "error": 3.831326981219096e+39,
+        "raw": -1.12063726677234e+40,
+        "error": 1.12063726677234e+40,
         "limit": 0.0125,
         "within_limit": false
       },
       {
         "profile": "precise",
         "check": "single-bit flips of Enc(250)",
-        "ciphertext_bytes": 969084,
+        "ciphertext_bytes": 969054,
         "flips": 135,
         "outcomes": {
-          "rejected": 73,
+          "rejected": 77,
           "loaded, value unchanged": 10,
-          "loaded, value changed": 52
+          "loaded, value changed": 48
         },
         "rejection_reasons": {
           "failed to parse CKKS stream": 6,
@@ -469,7 +469,7 @@
           "incompatible version": 2,
           "SEALHeader.size exceeds available input": 7,
           "I/O error": 13,
-          "ciphertext data is invalid": 40
+          "ciphertext data is invalid": 44
         },
         "first_offset": {
           "rejected": 0,
@@ -483,7 +483,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-flip-precise",
-          "amount_ct": "CwEBEuySO16hEAQDAgAAbMkOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,112 chars)"
+          "amount_ct": "CwEBEs6SO16hEAQDAgAATskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,072 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -495,13 +495,13 @@
         "check": "flip at byte 15141 sent to /topup",
         "request": "POST /topup",
         "http_status": 200,
-        "tampered_amount_decrypted": 1.0049769081106548e+50
+        "tampered_amount_decrypted": -1.0049769081106548e+50
       },
       {
         "profile": "precise",
         "check": "balance after the accepted flip (honest result 1000 + 250)",
         "expected": 1250.0,
-        "raw": 1.0049769081106548e+50,
+        "raw": -1.0049769081106548e+50,
         "error": 1.0049769081106548e+50,
         "limit": 0.0010125,
         "within_limit": false
@@ -519,7 +519,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-eval-fast",
-          "amount_ct": "CgEBErGwGV6hEAQDAgAAMVgGAAAAAAAotS/9oGEACADcTw1u/d95aioQkB7mI4YH… (554,412 chars)"
+          "amount_ct": "CgEBEoGyGV6hEAQDAgAAAVkGAAAAAAAotS/9oGEACAAMTw1u/V9zaioQkB7mIRvm… (554,692 chars)"
         },
         "http_status": 200
       },
@@ -527,8 +527,8 @@
         "profile": "fast",
         "check": "balance after Enc(100) + Enc(999900)",
         "expected": 1001000.0,
-        "raw": 1000999.9999999999,
-        "error": 1e-10,
+        "raw": 1000999.9999999937,
+        "error": 6.3e-09,
         "limit": 2.01,
         "within_limit": true
       },
@@ -538,7 +538,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-eval-fast",
-          "amount_ct": "CgEBEoKzGV6hEAQDAgAAglkGAAAAAAAotS/9oGEACADETw1u/R95aioQkB7mEMOq… (554,864 chars)"
+          "amount_ct": "CgEBEtyyGV6hEAQDAgAAXFkGAAAAAAAotS/9oGEACABUTw1u/Z91aioQkB7mKCZd… (554,812 chars)"
         },
         "http_status": 200
       },
@@ -546,8 +546,8 @@
         "profile": "fast",
         "check": "balance after Enc(0) - Enc(100)",
         "expected": 1000900.0,
-        "raw": 1000900.0000000023,
-        "error": 2.3e-09,
+        "raw": 1000899.9999999969,
+        "error": 3.1e-09,
         "limit": 0.0102,
         "within_limit": true
       },
@@ -557,7 +557,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-eval-fast",
-          "amount_ct": "CgEBEsejE16hEAQDAgAAx9EEAAAAAAAotS/9oGEABgB0Tw2O/V93aioQkB7mgXPP… (421,152 chars)"
+          "amount_ct": "CgEBEvmeE16hEAQDAgAAec8EAAAAAAAotS/9oGEABgB0UA2O/V9/aioQkB7mQ4aN… (420,364 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -575,7 +575,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-eval-precise",
-          "amount_ct": "CgEBEqKTO16hEAQDAgAAoskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,184 chars)"
+          "amount_ct": "CgEBEpuSO16hEAQDAgAAG8kOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,004 chars)"
         },
         "http_status": 200
       },
@@ -594,7 +594,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-eval-precise",
-          "amount_ct": "CgEBEsKSO16hEAQDAgAAQskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,056 chars)"
+          "amount_ct": "CgEBEvCSO16hEAQDAgAAcMkOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,120 chars)"
         },
         "http_status": 200
       },
@@ -613,7 +613,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u08-eval-precise",
-          "amount_ct": "CgEBEsPiLF6hEAQDAgAAQzELAAAAAAAotS/9oGEADAAAABB8NTVxx9pQJnkXq1mA… (978,032 chars)"
+          "amount_ct": "CgEBEvvhLF6hEAQDAgAA+zALAAAAAAAotS/9oGEADAAAABB8NTVxx9pQJnkXq1mA… (977,936 chars)"
         },
         "expected_status": 400,
         "http_status": 400,

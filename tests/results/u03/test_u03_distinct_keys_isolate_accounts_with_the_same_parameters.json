@@ -1,6 +1,6 @@
 {
   "test": "test_u03_distinct_keys_isolate_accounts_with_the_same_parameters",
-  "started": "2026-12-05 17:40:41",
+  "started": "2026-12-05 19:07:13",
   "result": "PASS",
   "records": {
     "distinct keys isolate accounts with the same parameters": [
@@ -14,42 +14,42 @@
         "profile": "fast",
         "check": "u03-first-fast balance",
         "expected": 17500.0,
-        "raw": 17499.989943444754,
-        "error": 0.010056555246,
+        "raw": 17499.989931966178,
+        "error": 0.010068033822,
         "limit": 0.035,
         "within_limit": true
       },
       {
         "profile": "fast",
         "check": "u03-first-fast history",
-        "own_tx_id": "befd13dd-a1fb-4f44-9f1d-e83991699e18",
+        "own_tx_id": "f8e8ba6b-aae2-428b-ade4-b1049c2a573a",
         "history_tx_ids": [
-          "befd13dd-a1fb-4f44-9f1d-e83991699e18"
+          "f8e8ba6b-aae2-428b-ade4-b1049c2a573a"
         ]
       },
       {
         "profile": "fast",
         "check": "u03-second-fast balance",
         "expected": 42000.0,
-        "raw": 41999.99355695938,
-        "error": 0.00644304062,
+        "raw": 41999.99355076179,
+        "error": 0.00644923821,
         "limit": 0.026,
         "within_limit": true
       },
       {
         "profile": "fast",
         "check": "u03-second-fast history",
-        "own_tx_id": "fb6eaf8e-ba49-4004-89ab-f8449698bfc9",
+        "own_tx_id": "26a4c53e-eb70-4e1e-87a8-07f9db287e9a",
         "history_tx_ids": [
-          "fb6eaf8e-ba49-4004-89ab-f8449698bfc9"
+          "26a4c53e-eb70-4e1e-87a8-07f9db287e9a"
         ]
       },
       {
         "profile": "fast",
         "check": "second key decrypts the first account's balance",
         "expected": 17500.0,
-        "raw": -2.416988397257037e+16,
-        "error": 2.416988397258787e+16,
+        "raw": -7160096072665383.0,
+        "error": 7160096072682883.0,
         "limit": 0.035,
         "within_limit": false
       },
@@ -63,42 +63,42 @@
         "profile": "precise",
         "check": "u03-first-precise balance",
         "expected": 17500.0,
-        "raw": 17499.99994433779,
-        "error": 5.566221e-05,
+        "raw": 17499.999944348514,
+        "error": 5.5651486e-05,
         "limit": 0.001125,
         "within_limit": true
       },
       {
         "profile": "precise",
         "check": "u03-first-precise history",
-        "own_tx_id": "1c8a0b32-a864-42bb-aaa3-9d565f5974cf",
+        "own_tx_id": "b30fed5e-0e41-41a0-bbb3-b75f4d8e0ce8",
         "history_tx_ids": [
-          "1c8a0b32-a864-42bb-aaa3-9d565f5974cf"
+          "b30fed5e-0e41-41a0-bbb3-b75f4d8e0ce8"
         ]
       },
       {
         "profile": "precise",
         "check": "u03-second-precise balance",
         "expected": 42000.0,
-        "raw": 41999.99996437787,
-        "error": 3.562213e-05,
+        "raw": 41999.999964354945,
+        "error": 3.5645055e-05,
         "limit": 0.00108,
         "within_limit": true
       },
       {
         "profile": "precise",
         "check": "u03-second-precise history",
-        "own_tx_id": "56293bdc-a8c1-417a-9700-6983671b71b7",
+        "own_tx_id": "9adea08c-cc91-4f43-a799-f1efc7053645",
         "history_tx_ids": [
-          "56293bdc-a8c1-417a-9700-6983671b71b7"
+          "9adea08c-cc91-4f43-a799-f1efc7053645"
         ]
       },
       {
         "profile": "precise",
         "check": "second key decrypts the first account's balance",
         "expected": 17500.0,
-        "raw": -7.195218805555759e+18,
-        "error": 7.195218805555777e+18,
+        "raw": 6.627427792085508e+18,
+        "error": 6.627427792085491e+18,
         "limit": 0.001125,
         "within_limit": false
       }

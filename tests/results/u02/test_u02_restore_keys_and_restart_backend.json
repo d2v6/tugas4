@@ -1,21 +1,21 @@
 {
   "test": "test_u02_restore_keys_and_restart_backend",
-  "started": "2026-12-05 17:40:38",
+  "started": "2026-12-05 19:07:10",
   "result": "PASS",
   "records": {
     "restore keys and restart the backend": [
       {
         "profile": "fast",
         "check": "before the restart: activate, topup 100000, Strawberry Cake x2 with COMBO",
-        "key_bundle_bytes": 3430989,
-        "tx_id": "418368bf-01f4-47c8-ae8d-418f098ac141"
+        "key_bundle_bytes": 3430462,
+        "tx_id": "9a7fedce-0e9c-4cf1-8cb0-7db720dd1b94"
       },
       {
         "profile": "fast",
         "check": "new client process with the imported key bundle, after the backend restart",
         "params_restored": true,
         "history_tx_ids": [
-          "418368bf-01f4-47c8-ae8d-418f098ac141"
+          "9a7fedce-0e9c-4cf1-8cb0-7db720dd1b94"
         ],
         "history_metadata": [
           [
@@ -29,8 +29,8 @@
         "profile": "fast",
         "check": "restored bill",
         "expected": 22000.0,
-        "raw": 22000.01810766281,
-        "error": 0.01810766281,
+        "raw": 22000.01809868189,
+        "error": 0.01809868189,
         "limit": 0.054,
         "within_limit": true
       },
@@ -38,23 +38,23 @@
         "profile": "fast",
         "check": "restored balance",
         "expected": 78000.0,
-        "raw": 77999.98189233776,
-        "error": 0.01810766224,
+        "raw": 77999.98190131865,
+        "error": 0.01809868135,
         "limit": 0.054,
         "within_limit": true
       },
       {
         "profile": "precise",
         "check": "before the restart: activate, topup 100000, Strawberry Cake x2 with COMBO",
-        "key_bundle_bytes": 7978595,
-        "tx_id": "5def749b-60df-405c-a142-172ba1a993b1"
+        "key_bundle_bytes": 7978489,
+        "tx_id": "0ea4b0b1-7a74-438b-a34c-12013041fc81"
       },
       {
         "profile": "precise",
         "check": "new client process with the imported key bundle, after the backend restart",
         "params_restored": true,
         "history_tx_ids": [
-          "5def749b-60df-405c-a142-172ba1a993b1"
+          "0ea4b0b1-7a74-438b-a34c-12013041fc81"
         ],
         "history_metadata": [
           [
@@ -68,8 +68,8 @@
         "profile": "precise",
         "check": "restored bill",
         "expected": 22000.0,
-        "raw": 22000.000100175184,
-        "error": 0.000100175184,
+        "raw": 22000.000100203364,
+        "error": 0.000100203364,
         "limit": 0.00122,
         "within_limit": true
       },
@@ -77,8 +77,8 @@
         "profile": "precise",
         "check": "restored balance",
         "expected": 78000.0,
-        "raw": 77999.99989982485,
-        "error": 0.00010017515,
+        "raw": 77999.9998997966,
+        "error": 0.0001002034,
         "limit": 0.00122,
         "within_limit": true
       }

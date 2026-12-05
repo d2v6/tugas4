@@ -60,7 +60,7 @@ def load_server_crypto():
 
 
 def gui_flags_negative(value):
-    return (round(value, 2) or 0.0) < 0
+    return round(value) < 0
 
 
 def hide_paths(text):

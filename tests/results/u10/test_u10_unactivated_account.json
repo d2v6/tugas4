@@ -1,6 +1,6 @@
 {
   "test": "test_u10_unactivated_account",
-  "started": "2026-12-05 00:07:38",
+  "started": "2026-12-05 19:07:07",
   "result": "PASS",
   "records": {
     "unactivated ID gets 404": [
@@ -19,7 +19,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "u10-ghost",
-          "amount_ct": "CgEBEu6pGV6hEAQDAgAA7lQGAAAAAAAotS/9oGEACADsTg1u/V9yaioQkB7miJjs… (553,300 chars)"
+          "amount_ct": "CgEBEuKvGV6hEAQDAgAA4lcGAAAAAAAotS/9oGEACAB0Tw1u/Z92aioQkB7mSGTJ… (554,308 chars)"
         },
         "expected_status": 404,
         "http_status": 404,
@@ -34,8 +34,8 @@
           "user_id": "u10-ghost",
           "product_id": 1,
           "discount_code": null,
-          "quantity_ct": "CgEBEp+rGV6hEAQDAgAAn1UGAAAAAAAotS/9oGEACAD0Tw1u/Z96aioQkB7mYWiG… (553,536 chars)",
-          "metadata_ct": "CgEDEqewGV6hEAQDAgAAJ1gGAAAAAAAotS/9oGEACADEUA1u/R+BaioQkB7mIcuF… (554,400 chars)"
+          "quantity_ct": "CgEBEpeyGV6hEAQDAgAAF1kGAAAAAAAotS/9oGEACACMTg1u/V9vaioQkB7mARqA… (554,720 chars)",
+          "metadata_ct": "CgEDEtKvGV6hEAQDAgAA0lcGAAAAAAAotS/9oGEACACsUA1u/V+AaioQkB7mAWzv… (554,288 chars)"
         },
         "expected_status": 404,
         "http_status": 404,
@@ -79,8 +79,8 @@
         "profile": "fast",
         "check": "balance after activation: 50000 - 12500",
         "expected": 37500.0,
-        "raw": 37499.98994884316,
-        "error": 0.01005115684,
+        "raw": 37499.98995164399,
+        "error": 0.01004835601,
         "limit": 0.035,
         "within_limit": true
       }
@@ -128,7 +128,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "bad id",
-          "amount_ct": "CgEBEuSvGV6hEAQDAgAA5FcGAAAAAAAotS/9oGEACAD8Tw1u/d96aioQkB7moHHP… (554,312 chars)"
+          "amount_ct": "CgEBEsevGV6hEAQDAgAAx1cGAAAAAAAotS/9oGEACAAcUA1u/d97aioQkB7moTgS… (554,272 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -141,7 +141,7 @@
         "request": "POST /topup",
         "sent": {
           "user_id": "",
-          "amount_ct": "CgEBEuSvGV6hEAQDAgAA5FcGAAAAAAAotS/9oGEACAD8Tw1u/d96aioQkB7moHHP… (554,312 chars)"
+          "amount_ct": "CgEBEsevGV6hEAQDAgAAx1cGAAAAAAAotS/9oGEACAAcUA1u/d97aioQkB7moTgS… (554,272 chars)"
         },
         "expected_status": 400,
         "http_status": 400,
@@ -156,8 +156,8 @@
           "user_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
           "product_id": 1,
           "discount_code": null,
-          "quantity_ct": "CgEBEuSvGV6hEAQDAgAA5FcGAAAAAAAotS/9oGEACAD8Tw1u/d96aioQkB7moHHP… (554,312 chars)",
-          "metadata_ct": "CgEBEuSvGV6hEAQDAgAA5FcGAAAAAAAotS/9oGEACAD8Tw1u/d96aioQkB7moHHP… (554,312 chars)"
+          "quantity_ct": "CgEBEsevGV6hEAQDAgAAx1cGAAAAAAAotS/9oGEACAAcUA1u/d97aioQkB7moTgS… (554,272 chars)",
+          "metadata_ct": "CgEBEsevGV6hEAQDAgAAx1cGAAAAAAAotS/9oGEACAAcUA1u/d97aioQkB7moTgS… (554,272 chars)"
         },
         "expected_status": 400,
         "http_status": 400,

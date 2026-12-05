@@ -1,6 +1,6 @@
 {
   "test": "test_u09_different_evaluation_keys",
-  "started": "2026-12-05 00:07:34",
+  "started": "2026-12-05 19:07:02",
   "result": "PASS",
   "records": {
     "mixed context passes server checks": [
@@ -24,8 +24,8 @@
         "profile": "fast",
         "check": "own key: 3 x 4",
         "expected": 12.0,
-        "raw": 12.000001607738957,
-        "error": 1.607738957e-06,
+        "raw": 12.000001608898424,
+        "error": 1.608898424e-06,
         "limit": 0.010024,
         "within_limit": true
       },
@@ -33,8 +33,8 @@
         "profile": "fast",
         "check": "foreign key: 3 x 4",
         "expected": 12.0,
-        "raw": 1.2728756350577296e+28,
-        "error": 1.2728756350577296e+28,
+        "raw": 4.736263964052537e+28,
+        "error": 4.736263964052537e+28,
         "limit": 0.010024,
         "within_limit": false
       },
@@ -42,8 +42,8 @@
         "profile": "fast",
         "check": "own key: bill",
         "expected": 22000.0,
-        "raw": 22000.01808948634,
-        "error": 0.01808948634,
+        "raw": 22000.018105663567,
+        "error": 0.018105663567,
         "limit": 0.054,
         "within_limit": true
       },
@@ -51,8 +51,8 @@
         "profile": "fast",
         "check": "own key: balance",
         "expected": 78000.0,
-        "raw": 77999.98191051507,
-        "error": 0.01808948493,
+        "raw": 77999.98189433602,
+        "error": 0.01810566398,
         "limit": 0.054,
         "within_limit": true
       },
@@ -60,8 +60,8 @@
         "profile": "fast",
         "check": "foreign key: bill",
         "expected": 22000.0,
-        "raw": 1.2779266867836506e+16,
-        "error": 1.2779266867814506e+16,
+        "raw": -2.139098597174141e+16,
+        "error": 2.139098597176341e+16,
         "limit": 0.054,
         "within_limit": false
       },
@@ -69,8 +69,8 @@
         "profile": "fast",
         "check": "foreign key: balance",
         "expected": 78000.0,
-        "raw": -1.2779266867736506e+16,
-        "error": 1.2779266867814506e+16,
+        "raw": 2.139098597184141e+16,
+        "error": 2.139098597176341e+16,
         "limit": 0.054,
         "within_limit": false
       },
@@ -78,8 +78,8 @@
         "profile": "precise",
         "check": "own key: 3 x 4",
         "expected": 12.0,
-        "raw": 12.00000002304992,
-        "error": 2.304992e-08,
+        "raw": 12.00000002305068,
+        "error": 2.305068e-08,
         "limit": 0.00100012,
         "within_limit": true
       },
@@ -87,8 +87,8 @@
         "profile": "precise",
         "check": "foreign key: 3 x 4",
         "expected": 12.0,
-        "raw": -1.5773311134309158e+34,
-        "error": 1.5773311134309158e+34,
+        "raw": 1.0222552372821185e+34,
+        "error": 1.0222552372821185e+34,
         "limit": 0.00100012,
         "within_limit": false
       },
@@ -96,8 +96,8 @@
         "profile": "precise",
         "check": "own key: bill",
         "expected": 22000.0,
-        "raw": 22000.000100204958,
-        "error": 0.000100204958,
+        "raw": 22000.00010019021,
+        "error": 0.00010019021,
         "limit": 0.00122,
         "within_limit": true
       },
@@ -105,8 +105,8 @@
         "profile": "precise",
         "check": "own key: balance",
         "expected": 78000.0,
-        "raw": 77999.99989979506,
-        "error": 0.00010020494,
+        "raw": 77999.99989980982,
+        "error": 0.00010019018,
         "limit": 0.00122,
         "within_limit": true
       },
@@ -114,8 +114,8 @@
         "profile": "precise",
         "check": "foreign key: bill",
         "expected": 22000.0,
-        "raw": 1.5720842582094356e+18,
-        "error": 1.5720842582094136e+18,
+        "raw": 2.580955921138254e+18,
+        "error": 2.580955921138232e+18,
         "limit": 0.00122,
         "within_limit": false
       },
@@ -123,8 +123,8 @@
         "profile": "precise",
         "check": "foreign key: balance",
         "expected": 78000.0,
-        "raw": -1.5720842582093373e+18,
-        "error": 1.5720842582094154e+18,
+        "raw": -2.5809559211381535e+18,
+        "error": 2.5809559211382313e+18,
         "limit": 0.00122,
         "within_limit": false
       }
@@ -134,8 +134,8 @@
         "profile": "fast",
         "check": "foreign key: topup 100000 + 250.5",
         "expected": 100250.5,
-        "raw": 100250.50000000019,
-        "error": 1.9e-10,
+        "raw": 100250.50000000163,
+        "error": 1.63e-09,
         "limit": 0.010501,
         "within_limit": true
       },
@@ -143,8 +143,8 @@
         "profile": "fast",
         "check": "foreign key: 3 x plaintext 4",
         "expected": 12.0,
-        "raw": 12.000001607420426,
-        "error": 1.607420426e-06,
+        "raw": 12.000001612011715,
+        "error": 1.612011715e-06,
         "limit": 0.010024,
         "within_limit": true
       },
@@ -152,8 +152,8 @@
         "profile": "precise",
         "check": "foreign key: topup 100000 + 250.5",
         "expected": 100250.5,
-        "raw": 100250.5,
-        "error": 0.0,
+        "raw": 100250.50000000001,
+        "error": 1e-11,
         "limit": 0.001002505,
         "within_limit": true
       },
@@ -161,8 +161,8 @@
         "profile": "precise",
         "check": "foreign key: 3 x plaintext 4",
         "expected": 12.0,
-        "raw": 12.000000023044144,
-        "error": 2.3044144e-08,
+        "raw": 12.000000023054904,
+        "error": 2.3054904e-08,
         "limit": 0.00100012,
         "within_limit": true
       }

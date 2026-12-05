@@ -1,0 +1,392 @@
+{
+  "test": "test_u05_discounted_bills_balances_and_history",
+  "started": "2026-12-05 17:40:45",
+  "result": "PASS",
+  "records": {
+    "discounted bills, balances and history": [
+      {
+        "profile": "fast",
+        "check": "NONE bill",
+        "expected": 12500.0,
+        "raw": 12500.01007267934,
+        "error": 0.01007267934,
+        "limit": 0.035,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "NONE balance",
+        "expected": 187500.0,
+        "raw": 187499.98992731998,
+        "error": 0.01007268002,
+        "limit": 0.035,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "HEMAT10 bill",
+        "expected": 22500.0,
+        "raw": 22500.01812253335,
+        "error": 0.01812253335,
+        "limit": 0.055,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "HEMAT10 balance",
+        "expected": 165000.0,
+        "raw": 164999.97180478665,
+        "error": 0.02819521335,
+        "limit": 0.08,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "POTONG500 bill",
+        "expected": 37000.0,
+        "raw": 37000.030180062706,
+        "error": 0.030180062706,
+        "limit": 0.084,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "POTONG500 balance",
+        "expected": 128000.0,
+        "raw": 127999.94162472397,
+        "error": 0.05837527603,
+        "limit": 0.154,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "COMBO bill",
+        "expected": 44500.0,
+        "raw": 44500.03620793461,
+        "error": 0.03620793461,
+        "limit": 0.099,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "COMBO balance",
+        "expected": 83500.0,
+        "raw": 83499.90541678933,
+        "error": 0.09458321067,
+        "limit": 0.243,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "final stored balance",
+        "expected": 83500.0,
+        "raw": 83499.90541678933,
+        "error": 0.09458321067,
+        "limit": 0.243,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "transaction history",
+        "rows": 4,
+        "expected_rows": 4
+      },
+      {
+        "profile": "fast",
+        "check": "history row for quantity 1",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          1,
+          0
+        ],
+        "expected_metadata": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "history bill 1",
+        "expected": 12500.0,
+        "raw": 12500.01007267934,
+        "error": 0.01007267934,
+        "limit": 0.035,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "history row for quantity 2",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          2,
+          1
+        ],
+        "expected_metadata": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "history bill 2",
+        "expected": 22500.0,
+        "raw": 22500.01812253335,
+        "error": 0.01812253335,
+        "limit": 0.055,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "history row for quantity 3",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          3,
+          2
+        ],
+        "expected_metadata": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "history bill 3",
+        "expected": 37000.0,
+        "raw": 37000.030180062706,
+        "error": 0.030180062706,
+        "limit": 0.084,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "history row for quantity 4",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          4,
+          3
+        ],
+        "expected_metadata": [
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "history bill 4",
+        "expected": 44500.0,
+        "raw": 44500.03620793461,
+        "error": 0.03620793461,
+        "limit": 0.099,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "NONE bill",
+        "expected": 12500.0,
+        "raw": 12500.00005563305,
+        "error": 5.563305e-05,
+        "limit": 0.001125,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "NONE balance",
+        "expected": 187500.0,
+        "raw": 187499.99994436695,
+        "error": 5.563305e-05,
+        "limit": 0.001125,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "HEMAT10 bill",
+        "expected": 22500.0,
+        "raw": 22500.00010016978,
+        "error": 0.00010016978,
+        "limit": 0.001225,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "HEMAT10 balance",
+        "expected": 165000.0,
+        "raw": 164999.99984419718,
+        "error": 0.00015580282,
+        "limit": 0.00135,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "POTONG500 bill",
+        "expected": 37000.0,
+        "raw": 37000.00016711408,
+        "error": 0.00016711408,
+        "limit": 0.00137,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "POTONG500 balance",
+        "expected": 128000.0,
+        "raw": 127999.99967708312,
+        "error": 0.00032291688,
+        "limit": 0.00172,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "COMBO bill",
+        "expected": 44500.0,
+        "raw": 44500.00020022298,
+        "error": 0.00020022298,
+        "limit": 0.001445,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "COMBO balance",
+        "expected": 83500.0,
+        "raw": 83499.99947686016,
+        "error": 0.00052313984,
+        "limit": 0.002165,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "final stored balance",
+        "expected": 83500.0,
+        "raw": 83499.99947686016,
+        "error": 0.00052313984,
+        "limit": 0.002165,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "transaction history",
+        "rows": 4,
+        "expected_rows": 4
+      },
+      {
+        "profile": "precise",
+        "check": "history row for quantity 1",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          1,
+          0
+        ],
+        "expected_metadata": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "history bill 1",
+        "expected": 12500.0,
+        "raw": 12500.00005563305,
+        "error": 5.563305e-05,
+        "limit": 0.001125,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "history row for quantity 2",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          2,
+          1
+        ],
+        "expected_metadata": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "history bill 2",
+        "expected": 22500.0,
+        "raw": 22500.00010016978,
+        "error": 0.00010016978,
+        "limit": 0.001225,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "history row for quantity 3",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          3,
+          2
+        ],
+        "expected_metadata": [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "history bill 3",
+        "expected": 37000.0,
+        "raw": 37000.00016711408,
+        "error": 0.00016711408,
+        "limit": 0.00137,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "history row for quantity 4",
+        "tx_id_matches": true,
+        "bill_ct_matches": true,
+        "metadata_ct_matches": true,
+        "metadata": [
+          1,
+          4,
+          3
+        ],
+        "expected_metadata": [
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "history bill 4",
+        "expected": 44500.0,
+        "raw": 44500.00020022298,
+        "error": 0.00020022298,
+        "limit": 0.001445,
+        "within_limit": true
+      }
+    ]
+  },
+  "failures": []
+}

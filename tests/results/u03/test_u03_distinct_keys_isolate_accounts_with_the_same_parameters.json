@@ -1,0 +1,108 @@
+{
+  "test": "test_u03_distinct_keys_isolate_accounts_with_the_same_parameters",
+  "started": "2026-12-05 17:40:41",
+  "result": "PASS",
+  "records": {
+    "distinct keys isolate accounts with the same parameters": [
+      {
+        "profile": "fast",
+        "check": "two keyrings made with the same profile",
+        "same_params": true,
+        "different_public_contexts": true
+      },
+      {
+        "profile": "fast",
+        "check": "u03-first-fast balance",
+        "expected": 17500.0,
+        "raw": 17499.989943444754,
+        "error": 0.010056555246,
+        "limit": 0.035,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "u03-first-fast history",
+        "own_tx_id": "befd13dd-a1fb-4f44-9f1d-e83991699e18",
+        "history_tx_ids": [
+          "befd13dd-a1fb-4f44-9f1d-e83991699e18"
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "u03-second-fast balance",
+        "expected": 42000.0,
+        "raw": 41999.99355695938,
+        "error": 0.00644304062,
+        "limit": 0.026,
+        "within_limit": true
+      },
+      {
+        "profile": "fast",
+        "check": "u03-second-fast history",
+        "own_tx_id": "fb6eaf8e-ba49-4004-89ab-f8449698bfc9",
+        "history_tx_ids": [
+          "fb6eaf8e-ba49-4004-89ab-f8449698bfc9"
+        ]
+      },
+      {
+        "profile": "fast",
+        "check": "second key decrypts the first account's balance",
+        "expected": 17500.0,
+        "raw": -2.416988397257037e+16,
+        "error": 2.416988397258787e+16,
+        "limit": 0.035,
+        "within_limit": false
+      },
+      {
+        "profile": "precise",
+        "check": "two keyrings made with the same profile",
+        "same_params": true,
+        "different_public_contexts": true
+      },
+      {
+        "profile": "precise",
+        "check": "u03-first-precise balance",
+        "expected": 17500.0,
+        "raw": 17499.99994433779,
+        "error": 5.566221e-05,
+        "limit": 0.001125,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "u03-first-precise history",
+        "own_tx_id": "1c8a0b32-a864-42bb-aaa3-9d565f5974cf",
+        "history_tx_ids": [
+          "1c8a0b32-a864-42bb-aaa3-9d565f5974cf"
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "u03-second-precise balance",
+        "expected": 42000.0,
+        "raw": 41999.99996437787,
+        "error": 3.562213e-05,
+        "limit": 0.00108,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "u03-second-precise history",
+        "own_tx_id": "56293bdc-a8c1-417a-9700-6983671b71b7",
+        "history_tx_ids": [
+          "56293bdc-a8c1-417a-9700-6983671b71b7"
+        ]
+      },
+      {
+        "profile": "precise",
+        "check": "second key decrypts the first account's balance",
+        "expected": 17500.0,
+        "raw": -7.195218805555759e+18,
+        "error": 7.195218805555777e+18,
+        "limit": 0.001125,
+        "within_limit": false
+      }
+    ]
+  },
+  "failures": []
+}

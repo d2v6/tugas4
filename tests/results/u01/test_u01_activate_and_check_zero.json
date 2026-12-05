@@ -1,0 +1,102 @@
+{
+  "test": "test_u01_activate_and_check_zero",
+  "started": "2026-12-05 17:40:37",
+  "result": "PASS",
+  "records": {
+    "activate and check the zero balance": [
+      {
+        "profile": "fast",
+        "check": "activation",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u01-fast",
+          "params": {
+            "poly_modulus_degree": 8192,
+            "coeff_mod_bit_sizes": [
+              50,
+              40,
+              40,
+              40,
+              48
+            ],
+            "global_scale_bits": 40
+          },
+          "public_context": "ClZeoRAEAwIAAFYAAAAAAAAAKLUv/SCh7QEAZAICACAABQBeoRAEAwAAABgAAcD/… (3,524,544 chars)",
+          "balance_ct": "CgEBEqivGV6hEAQDAgAAqFcGAAAAAAAotS/9oGEACAD0Tg1u/Z9yaioQkB7mQZOV… (554,232 chars)"
+        },
+        "received": {
+          "user_id": "u01-fast",
+          "status": "activated",
+          "profile": "fast",
+          "balance_ct": "CgEBEqivGV6hEAQDAgAAqFcGAAAAAAAotS/9oGEACAD0Tg1u/Z9yaioQkB7mQZOV… (554,232 chars)"
+        }
+      },
+      {
+        "profile": "fast",
+        "check": "CheckBalance after activation",
+        "request": "GET /balance/u01-fast",
+        "received": {
+          "user_id": "u01-fast",
+          "balance_ct": "CgEBEqivGV6hEAQDAgAAqFcGAAAAAAAotS/9oGEACAD0Tg1u/Z9yaioQkB7mQZOV… (554,232 chars)"
+        },
+        "same_ciphertext_as_activation": true
+      },
+      {
+        "profile": "fast",
+        "check": "initial balance",
+        "expected": 0.0,
+        "raw": 7.865837249535818e-10,
+        "error": 7.865837249535818e-10,
+        "limit": 0.01,
+        "within_limit": true
+      },
+      {
+        "profile": "precise",
+        "check": "activation",
+        "request": "POST /activate",
+        "sent": {
+          "user_id": "u01-precise",
+          "params": {
+            "poly_modulus_degree": 16384,
+            "coeff_mod_bit_sizes": [
+              60,
+              50,
+              50,
+              50,
+              60
+            ],
+            "global_scale_bits": 50
+          },
+          "public_context": "ClteoRAEAwIAAFsAAAAAAAAAKLUv/SChFQIA1AICAEAABQBeoRAEAwAAABgAAYD9… (8,208,308 chars)",
+          "balance_ct": "CgEBEt6SO16hEAQDAgAAXskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,096 chars)"
+        },
+        "received": {
+          "user_id": "u01-precise",
+          "status": "activated",
+          "profile": "precise",
+          "balance_ct": "CgEBEt6SO16hEAQDAgAAXskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,096 chars)"
+        }
+      },
+      {
+        "profile": "precise",
+        "check": "CheckBalance after activation",
+        "request": "GET /balance/u01-precise",
+        "received": {
+          "user_id": "u01-precise",
+          "balance_ct": "CgEBEt6SO16hEAQDAgAAXskOAAAAAAAotS/9oGEAEAAAABDqJB68bja1mRaEee70… (1,292,096 chars)"
+        },
+        "same_ciphertext_as_activation": true
+      },
+      {
+        "profile": "precise",
+        "check": "initial balance",
+        "expected": 0.0,
+        "raw": 3.730975286642811e-12,
+        "error": 3.730975286642811e-12,
+        "limit": 0.001,
+        "within_limit": true
+      }
+    ]
+  },
+  "failures": []
+}
